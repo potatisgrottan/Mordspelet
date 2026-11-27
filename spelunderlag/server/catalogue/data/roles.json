@@ -1,0 +1,290 @@
+[
+  {
+    "id": "role-01",
+    "name": "Familjen Julknas",
+    "title": "Leksaksmakarna",
+    "family": true,
+    "members": [
+      {
+        "id": "agda-julknas",
+        "name": "Agda Julknas",
+        "realName": "Jossan",
+        "title": "Leksaksmästarinna",
+        "background": "Entusiastisk leksaksmästarinna. Behandlar varje träkloss som en revolutionerande uppfinning.",
+        "portrait": "/portraits/agda-julknas.webp",
+        "adult": true
+      },
+      {
+        "id": "alfred-julknas",
+        "name": "Alfred Julknas",
+        "realName": "Jack",
+        "title": "Leksakslärling och provsmällare",
+        "background": "Leksakslärling och provsmällare. Testar gärna om leksaker överlever en riktigt hårdhänt lekstund.",
+        "portrait": "/portraits/alfred-julknas.webp",
+        "adult": false
+      }
+    ],
+    "publicIntroduction": "Berätta om er leksaksverkstad, era märkvärdiga uppfinningar och Alfreds tvivelaktiga kvalitetskontroller. Ni är på godset för julens leksaker."
+  },
+  {
+    "id": "role-02",
+    "name": "Familjen Snöslir",
+    "title": "Slädmästarna",
+    "family": true,
+    "members": [
+      {
+        "id": "balthazar-snoslir",
+        "name": "Balthazar Snöslir",
+        "realName": "Martin",
+        "title": "Kunglig slädmästare",
+        "background": "Kunglig slädmästare. Mäter gärna allt, även sådant som absolut inte behöver mätas.",
+        "portrait": "/portraits/balthazar-snoslir.webp",
+        "adult": true
+      },
+      {
+        "id": "ludvig-snoslir",
+        "name": "Ludvig Snöslir",
+        "realName": "Leo",
+        "title": "Slädmästarlärling",
+        "background": "Slädmästarlärling. Stolt innehavare av en skiftnyckel och orimligt stort självförtroende.",
+        "portrait": "/portraits/ludvig-snoslir.webp",
+        "adult": false
+      }
+    ],
+    "publicIntroduction": "Presentera er som herrgårdens slädexperter. Berätta om slädbygge, renar och Ludvigs entusiastiska inspektioner."
+  },
+  {
+    "id": "role-03",
+    "name": "Familjen Degbuk",
+    "title": "Pepparkaksbagarna",
+    "family": true,
+    "members": [
+      {
+        "id": "konrad-degbuk",
+        "name": "Konrad Degbuk",
+        "realName": "Gustav",
+        "title": "Pepparkaksbagare",
+        "background": "Stolt bagare som tar varje pepparkaka på yttersta allvar.",
+        "portrait": "/portraits/konrad-degbuk.webp",
+        "adult": true
+      },
+      {
+        "id": "hedvig-degbuk",
+        "name": "Hedvig Degbuk",
+        "realName": "Ines",
+        "title": "Pepparkaksbagare",
+        "background": "Självsäker pepparkaksexpert med höga krav på provsmakning.",
+        "portrait": "/portraits/hedvig-degbuk.webp",
+        "adult": false
+      },
+      {
+        "id": "signe-degbuk",
+        "name": "Signe Degbuk",
+        "realName": "Elsa",
+        "title": "Pepparkaksbagare",
+        "background": "Kreativ bagare som hanterar kaveln med stor beslutsamhet.",
+        "portrait": "/portraits/signe-degbuk.webp",
+        "adult": false
+      }
+    ],
+    "publicIntroduction": "Berätta om er bakning, familjens pepparkakor och era kulinariska ambitioner. Ni ansvarar för julens bakverk och medverkar i serveringen."
+  },
+  {
+    "id": "role-04",
+    "name": "Familjen Brevsnok",
+    "title": "Julpostmästarna",
+    "family": true,
+    "members": [
+      {
+        "id": "hildur-brevsnok",
+        "name": "Hildur Brevsnok",
+        "realName": "Cecilia",
+        "title": "Kunglig julpostmästarinna",
+        "background": "Kunglig julpostmästarinna. Nyfiken på innehållet i varje kuvert.",
+        "portrait": "/portraits/hildur-brevsnok.webp",
+        "adult": true
+      },
+      {
+        "id": "sixten-brevsnok",
+        "name": "Sixten Brevsnok",
+        "realName": "Sam",
+        "title": "Frimärksassistent och brevsorterare",
+        "background": "Frimärksassistent och brevsorterare. Undersöker gärna allt med sitt förstoringsglas.",
+        "portrait": "/portraits/sixten-brevsnok.webp",
+        "adult": false
+      },
+      {
+        "id": "marta-brevsnok",
+        "name": "Märta Brevsnok",
+        "realName": "Julie",
+        "title": "Önskelistesekreterare",
+        "background": "Önskelistesekreterare. Älskar att bocka av önskemål och föra ordning i posten.",
+        "portrait": "/portraits/marta-brevsnok.webp",
+        "adult": false
+      }
+    ],
+    "publicIntroduction": "Berätta att ni är nya i julpostens tjänst och sköter brev, önskelistor och blanketter. Hildur kan presentera hela familjen."
+  },
+  {
+    "id": "role-05",
+    "name": "Ester Paketsnöre",
+    "title": "Paketmästarinna",
+    "family": false,
+    "members": [
+      {
+        "id": "ester-paketsnore",
+        "name": "Ester Paketsnöre",
+        "realName": "Jessica",
+        "title": "Paketmästarinna",
+        "background": "Noggrann paketmästarinna med en nästan övernaturlig känsla för snören, etiketter och julklappar. Du tycker att dåligt inslagna paket är ett allvarligt tjänstefel.",
+        "portrait": "/portraits/ester-paketsnore.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om ditt arbete med paket och transporter, din ordningsamhet och din långa erfarenhet av julens förberedelser."
+  },
+  {
+    "id": "role-06",
+    "name": "Sigvard Myntsnål",
+    "title": "Julfinansiär",
+    "family": false,
+    "members": [
+      {
+        "id": "sigvard-myntsnal",
+        "name": "Sigvard Myntsnål",
+        "realName": "Mattias",
+        "title": "Julfinansiär",
+        "background": "En julfinansiär som betraktar varje extra pepparkaka som en budgetavvikelse. Du älskar prydliga siffror och avskyr kostnader som inte går att debitera någon annan.",
+        "portrait": "/portraits/sigvard-myntsnal.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om julens budget, ditt ansvar för ekonomin och din förmåga att få även en storslagen jul att gå ihop på papperet."
+  },
+  {
+    "id": "role-07",
+    "name": "Eleonora Guldgröt",
+    "title": "Investerare och kassaföreståndarinna",
+    "family": false,
+    "members": [
+      {
+        "id": "eleonora-guldgrot",
+        "name": "Eleonora Guldgröt",
+        "realName": "Marie-Louise",
+        "title": "Investerare och kassaföreståndarinna",
+        "background": "Elegant och beräknande kassaföreståndarinna. Du kan upptäcka en försvunnen krona snabbare än någon annan upptäcker att julgröten kokat över.",
+        "portrait": "/portraits/eleonora-guldgrot.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om dina investeringar, din roll i julens ekonomi och din talang för att granska räkenskaper."
+  },
+  {
+    "id": "role-08",
+    "name": "Herbert Sprakman",
+    "title": "Professor & uppfinnare",
+    "family": false,
+    "members": [
+      {
+        "id": "herbert-sprakman",
+        "name": "Herbert Sprakman",
+        "realName": "Hugo",
+        "title": "Professor & uppfinnare",
+        "background": "En uppfinnare med stora ambitioner och en besvärlig relation till julens belöningssystem. Du anser att en god uppfinning förtjänar både applåder och en riktig julklapp.",
+        "portrait": "/portraits/herbert-sprakman.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om dina mekaniska uppfinningar, ditt samarbete med Alexis och dina stora planer för en modernare jul."
+  },
+  {
+    "id": "role-09",
+    "name": "Alexis Bjällerknorr",
+    "title": "Instrumentmakare & bjällermästare",
+    "family": false,
+    "members": [
+      {
+        "id": "alexis-bjallerknorr",
+        "name": "Alexis Bjällerknorr",
+        "realName": "Epri",
+        "title": "Instrumentmakare & bjällermästare",
+        "background": "En stolt instrumentmakare som kan göra musik av nästan vad som helst. Du vill att dina konstruktioner ska låta bättre än konkurrenternas, helst också fungera.",
+        "portrait": "/portraits/alexis-bjallerknorr.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om ditt hantverk, bjällrorna, speldosorna och ditt samarbete med Herbert."
+  },
+  {
+    "id": "role-10",
+    "name": "Beata von Julstjärna",
+    "title": "Godsets grevinna",
+    "family": false,
+    "members": [
+      {
+        "id": "beata-von-julstjarna",
+        "name": "Beata von Julstjärna",
+        "realName": "Britt-Marie",
+        "title": "Godsets grevinna",
+        "background": "Herrgårdens stolta grevinna. Du värnar om tradition, ordning och en jul som ser alldeles förnämlig ut även när allt bakom kulisserna går åt skogen.",
+        "portrait": "/portraits/beata-von-julstjarna.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om godsets historia, dina jultraditioner och ditt ansvar för att firandet håller den höga standard som gästerna förväntar sig."
+  },
+  {
+    "id": "role-11",
+    "name": "Ottilia Skvallersparv",
+    "title": "Journalist vid Bjällerholms Skandaltidning",
+    "family": false,
+    "members": [
+      {
+        "id": "ottilia-skvallersparv",
+        "name": "Ottilia Skvallersparv",
+        "realName": "Ellinor",
+        "title": "Journalist vid Bjällerholms Skandaltidning",
+        "background": "En nyfiken julkrönikör som anser att ett riktigt bra julreportage kräver minst en skandal. Du lyssnar noga, antecknar snabbt och ställer obekväma frågor.",
+        "portrait": "/portraits/ottilia-skvallersparv.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om tidningen, ditt julreportage och din passion för att avslöja märkligheter i societeten."
+  },
+  {
+    "id": "role-12",
+    "name": "Gottfrid Nyckelknippa",
+    "title": "Hovmästare och nyckelförvaltare",
+    "family": false,
+    "members": [
+      {
+        "id": "gottfrid-nyckelknippa",
+        "name": "Gottfrid Nyckelknippa",
+        "realName": "Kristoffer",
+        "title": "Hovmästare och nyckelförvaltare",
+        "background": "En hovmästare med fler nycklar än fickor. Du håller ordning på godsets dörrar, inventarier och gäster, även när ingen bett dig göra det.",
+        "portrait": "/portraits/gottfrid-nyckelknippa.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om ditt ansvar för nycklar, inventarier och herrgårdens praktiska skötsel."
+  },
+  {
+    "id": "role-13",
+    "name": "Hilma Dammvippa",
+    "title": "Herrgårdsmästarinna",
+    "family": false,
+    "members": [
+      {
+        "id": "hilma-dammvippa",
+        "name": "Hilma Dammvippa",
+        "realName": "Linn",
+        "title": "Herrgårdsmästarinna",
+        "background": "En praktisk herrgårdsmästarinna som ser sådant andra missar. Du tolererar mycket, men absolut inte oordning bland julklappar eller smutsiga golv.",
+        "portrait": "/portraits/hilma-dammvippa.webp",
+        "adult": true
+      }
+    ],
+    "publicIntroduction": "Berätta om ditt ansvar för hushållet, julförberedelserna och din förmåga att hålla reda på allt som händer på godset."
+  }
+]

@@ -1,91 +1,94 @@
-# Mysteriet på Gräddnos gods – privata rollkort
+# Mordet på tomten – En stygg jul (Bjällerholms herrgård 1887)
 
-En mobilanpassad Next.js-webbplats för de **åtta** privata rollkorten i vintermordgåtan (1897). Startsidan visar endast namn, titlar och porträtt. Spelaren väljer sin roll, bekräftar sitt val och får sedan bara se **sin** karaktärs hemliga rollkort.
+En mobil-först Next.js-webbapp för rollspelet *Mordet på tomten – En stygg jul*.
+Anpassat för **19 deltagare, 13 roll-/röstenheter, 4 familjer, 9 individuella vuxenroller och 1 spelledare**.
 
-## Vad som ingår
+---
 
-- Startsida med alla åtta roller och deras porträtt (sex faktiska bilder och två tydliga platshållare för Sigge och Otto).
-- Separat, serverrenderad rollsida för varje karaktär, baserad på den senaste korrigerade PDF:en.
-- Mobilvänligt tema med mörkt sammet, gulddetaljer och vintage-typografi.
-- Val av roll låser enheten i sju dagar: servern sätter en **signerad, HttpOnly-cookie**. Browser-back mot startsidan leder direkt tillbaka till samma roll. `window.location.replace` och en back-guard gör vanlig tillbakagång svår.
-- Andra spelares hemligheter skickas inte till klienten. `src/lib/roles.server.ts` är markerad `server-only` och hämtas endast efter åtkomstkontroll på servern.
-- Valfri personlig rollkod per karaktär med `ROLE_CODES_JSON`.
+## Översikt & Arkitektur
+
+- **13 Rollalternativ & 4 Familjegrupper**: Familjer (`Julknas`, `Snöslir`, `Degbuk`, `Brevsnok`) delar ett rollkort på en mobil och har en gemensam anonym röstsedel.
+- **Ture Julfrid (Spelledare & Värd)**: Separat åtkomst via PIN-kod och dedikerad kontrollpanel (`/spelledare`).
+- **Gemensam inträdeskod (`GAME_JOIN_CODE`)**: Skyddar porträtt och rollval mot utomstående.
+- **Atomiskt lås**: När en roll bekräftas förseglas den till enheten via HMAC-signerad HttpOnly-cookie och låses i databasen så att ingen annan kan välja samma roll.
+- **Mobil Bottom Navigation (5 flikar)**:
+  1. **Min roll**: Introduktionsstöd, familjemedlemmar och sex expanderbara sektioner (alibi, faktiska handlingar, hemligheter, observationer, kunskap om andra, mål).
+  2. **Ledtrådar**: Endast avslöjade ledtrådar syns (L01–L10 och reserver R01–R05). Zoomdialog med original-PNG och läsbar textkopia. Om spelledaren döljer ett kort försvinner det direkt.
+  3. **Karta**: Spelarkarta över godset och gårdsplanen.
+  4. **Gäster**: Porträttgalleri med 19 gäster och offentlig presentation (inga hemligheter).
+  5. **Rösta**: Öppnas när spelledaren startar omröstning. 12 kandidater per spelare (egen roll utesluts automatiskt). Multi-val ("Klicka i den eller dem du tror är skyldiga"). Förseglad röstsedel ger kvitto.
+- **Spelledarkontrollpanel (`/spelledare`)**:
+  - Manuell aktstyrning (Akt I, Akt II, Akt III).
+  - Utdelning och döljande av ledtrådar (L01–L10 och R01–R05).
+  - Live anonym röstsammanräkning i realtid.
+  - Skiljeomröstning vid lika röstetal mellan misstänkta.
+  - Låsning av gruppens gemensamma slutanklagelse.
+  - Finalavslöjande med automatiskt poängutfall (*vinst*, *oavgjort*, *förlust*), tomtens replik och facit.
+  - Fullständigt manus (10 sidor), tidslinje, beviskedjor och hemlig karta.
+  - Återställning av enskild roll samt total återställning med dubbel bekräftelse ("ÅTERSTÄLL LIVE" / "ÅTERSTÄLL TEST").
+
+---
 
 ## Snabbstart lokalt
 
-Du behöver Node.js 20.9 eller senare.
+Kräver Node.js 20.9 eller senare.
 
 ```bash
+# 1. Installera beroenden
 npm install
+
+# 2. Skapa lokal miljöfil
 cp .env.example .env.local
 ```
 
-Öppna `.env.local` och ange **ett slumpat värde** för `SESSION_SECRET`, minst 32 tecken. Generera exempelvis:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+Öppna `.env.local` och fyll i:
+```env
+SESSION_SECRET=minst_32_slumpmassiga_tecken_eller_hex
+GM_PIN=1887
+GAME_JOIN_CODE=bjallerholm
+APP_ORIGIN=http://localhost:3000
+ALLOWED_GAME_MODES=live,test
 ```
 
-Starta sedan:
+> **Obs:** Om Supabase-nycklar inte anges körs appen automatiskt mot den inbyggda in-memory testlagringen som upprätthåller exakt samma PostgreSQL-invarianter och RPC-logik.
 
 ```bash
+# Kör tester
+npm test
+
+# Kör datavalidering mot manifest
+npm run verify-data
+
+# Starta utvecklingsserver
 npm run dev
 ```
 
-Öppna `http://localhost:3000`.
+Öppna [http://localhost:3000](http://localhost:3000) i webbläsaren.
 
-## Snabbast till GitHub → Vercel
+---
 
-1. Skapa ett **privat** GitHub-repository, exempelvis `graddnos-rollkort`. (Viktigt: rollkortens hemliga texter ligger i serverkoden. Om repot är publikt kan alla läsa dem på GitHub!)
-2. Packa upp ZIP-filen. Lägg in **innehållet** i den uppackade mappen som repository-roten; `package.json` ska ligga i roten. Du kan använda GitHubs **Add file → Upload files** eller vanliga git-kommandon.
-3. Gå till Vercel → **Add New → Project**, importera GitHub-repot. Framework ska upptäckas som Next.js.
-4. Under **Environment Variables**, lägg till `SESSION_SECRET` med ett slumpat värde på minst 32 tecken. Ange samma miljövariabel för Production (och Preview om du använder preview-deploy).
-5. Valfritt: lägg till `ROLE_CODES_JSON` enligt nedan så att varje spelare behöver en egen kod.
-6. Klicka **Deploy**. Dela Vercel-URL:en till gästerna.
+## Databas & Supabase Setup
 
-### Valfria personliga rollkoder (rekommenderas)
+För produktion i Supabase:
+1. Skapa ett gratis projekt på [Supabase](https://supabase.com).
+2. Gå till **SQL Editor** och kör migrationen i `teknik/001_bjallerholm.sql`.
+3. Kör därefter `teknik/002_smoke_test.sql` för att verifiera alla säkerhetsprivilegier och tabellinvarianter.
+4. Hämta projektets URL och Secret Key (eller Service Role Key) under **Settings > API Keys**.
+5. Lägg in miljövariablerna i Vercel / `.env.local`:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `SUPABASE_SECRET_KEY` (eller `SUPABASE_SERVICE_ROLE_KEY`)
+   - `SESSION_SECRET`
+   - `GM_PIN`
+   - `GAME_JOIN_CODE`
+   - `APP_ORIGIN`
+   - `ALLOWED_GAME_MODES=live,test`
 
-Utan koder kan en gäst som öppnar sajten i inkognito eller på en ny mobil **välja någon annans roll**. För att förhindra den typen av misstag, sätt en rollkod per karaktär. Formatera som ett enda JSON-objekt på en rad:
+---
 
-```json
-{
-  "axel-hastsvans": "AXEL-unikt-losenord",
-  "doktor-gosta-krakspark": "GOSTA-unikt-losenord",
-  "greve-valdemar-von-vrang": "VALDEMAR-unikt-losenord",
-  "baron-bertil-von-fjart": "BERTIL-unikt-losenord",
-  "fru-dagmar-pannkaka": "DAGMAR-unikt-losenord",
-  "froken-rut-ratta": "RUT-unikt-losenord",
-  "konstapel-sigge-skaggstubb": "SIGGE-unikt-losenord",
-  "professor-otto-omlopp": "OTTO-unikt-losenord"
-}
-```
+## Säkerhets- och dataskyddsfunktioner
 
-Klistra in JSON som **en rad** under variabelnamnet `ROLE_CODES_JSON` i Vercel. **Byt alla exempelvärden mot egna starka koder** och skicka enbart rätt kod till rätt gäst. Koder lagras bara i Vercels servermiljö, inte på startsidan.
-
-### Sigge och Ottos porträtt
-
-De två porträtten fanns inte bland aktuella bilagor och visas därför med en dekorativ platshållare. Om du har deras bilder:
-
-1. Lägg dem som `public/portraits/sigge.webp` och `public/portraits/otto.webp` (PNG går också, men ändra filändelsen i koden).
-2. Öppna `src/lib/roles-public.ts` och ändra fältet `portrait: null` för respektive roll till `"/portraits/sigge.webp"` respektive `"/portraits/otto.webp"`.
-3. Commit/pusha. Vercel bygger om webbplatsen automatiskt.
-
-## Viktigt om åtkomst och att inte kunna backa
-
-Webbläsare kan **inte** låsas fullständigt. Spelaren kan stänga fliken, använda en annan webbläsare, inkognito eller rensa cookies. På samma webbläsare gör den signerade cookien dock att startsidan och alla andra rollsidor omdirigerar till spelarens redan valda roll.
-
-**Utan rollkoder** är första valet öppet för alla besökare. **Med rollkoder** skyddas varje roll vid första åtkomsten, men detta är fortfarande ett festspel – inte ett system för högsäkerhetsdata. En kod kan delas med andra, och inga globalt engångsanvändbara koder finns utan databas.
-
-**Skapa ett privat GitHub-repo** och dela inte den privata källfilen `src/lib/roles.server.ts` med spelarna. Publicera inte heller kortens facit eller rollkort som vanliga bilder, Markdown-filer eller HTML i `public/`.
-
-## Redigera innehåll
-
-- Publika namn, titlar och porträtt: `src/lib/roles-public.ts` (ingen hemlig info här).
-- Privata rolltexter: `src/lib/roles.server.ts` (server-only).
-- Färger och design: `src/app/globals.css`.
-
-De privata texterna är hämtade från **`Rollkort_8_roller_KORRIGERAD_SIGGE.pdf`**. Detta inkluderar konstapel Sigges rättade hemlighet; inget är borttaget eller omskrivet i webbkorten.
-
-## Kontroll före spel
-
-Kontrollera på **två olika telefoner**: Välj två olika roller, öppna en annan rolls URL manuellt och prova att gå tillbaka. De ska alltid stanna på sina egna rollkort. Testa gärna personliga koder i en inkognitoflik först, innan du delar länken till alla.
+1. **Inga hemligheter i klientkod**: Inga privata rollkort, facit, dolda ledtrådar eller hemliga bilder finns i publika mappar eller klient-bundles.
+2. **DTO Whitelist & Server-only**: All privat data levereras via auktoriserade server-endpoints (`/api/game/[mode]/...`) som verifierar sessionen och rollanspråket.
+3. **Brute-Force & Rate Limiting**: Pseudonymiserad IP-spärr (`bj_take_login_attempt`) på inträdeskod och GM PIN.
+4. **CSRF & Origin-kontroll**: Samtliga mutationer (POST) kräver exakt matchning mot `APP_ORIGIN`.
+5. **No-Store Headers**: `Cache-Control: private, no-store, max-age=0, must-revalidate` på alla privata och dynamiska endpoints.

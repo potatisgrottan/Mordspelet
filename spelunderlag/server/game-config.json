@@ -1,0 +1,118 @@
+{
+  "version": "1.1",
+  "time_target_minutes": 70,
+  "time_is_limit": false,
+  "voting": {
+    "eligible_units": 13,
+    "unit_ids": [
+      "role-01",
+      "role-02",
+      "role-03",
+      "role-04",
+      "role-05",
+      "role-06",
+      "role-07",
+      "role-08",
+      "role-09",
+      "role-10",
+      "role-11",
+      "role-12",
+      "role-13"
+    ],
+    "all_units_vote_including_culprits": true,
+    "secret_ballots": true,
+    "ballot": "unordered set of one or more distinct public character IDs (no fixed number)",
+    "tally": "individual approval count: one point per distinct selected candidate per accepted ballot",
+    "runoff": "GM may open a round with only candidates tied at a decision-relevant position; count separately, preserve earlier tally; GM and group decide final accusation",
+    "lock": "ballot immutable after confirmation; GM locks final accusation before reveal",
+    "candidate_scope": "13 adult candidates; exclude own role and children; all 19 portraits available in gallery",
+    "public_candidates": [
+      {
+        "id": "role-01",
+        "name": "Agda Julknas"
+      },
+      {
+        "id": "role-02",
+        "name": "Balthazar Snöslir"
+      },
+      {
+        "id": "role-03",
+        "name": "Konrad Degbuk"
+      },
+      {
+        "id": "role-04",
+        "name": "Hildur Brevsnok"
+      },
+      {
+        "id": "role-05",
+        "name": "Ester Paketsnöre"
+      },
+      {
+        "id": "role-06",
+        "name": "Sigvard Myntsnål"
+      },
+      {
+        "id": "role-07",
+        "name": "Eleonora Guldgröt"
+      },
+      {
+        "id": "role-08",
+        "name": "Herbert Sprakman"
+      },
+      {
+        "id": "role-09",
+        "name": "Alexis Bjällerknorr"
+      },
+      {
+        "id": "role-10",
+        "name": "Beata von Julstjärna"
+      },
+      {
+        "id": "role-11",
+        "name": "Ottilia Skvallersparv"
+      },
+      {
+        "id": "role-12",
+        "name": "Gottfrid Nyckelknippa"
+      },
+      {
+        "id": "role-13",
+        "name": "Hilma Dammvippa"
+      }
+    ],
+    "administration": "GM sees aggregate tally and submission count only, can publish it intentionally; one ballot per active role per round; exclude own candidate, all active units including culprits vote; GM may mark absences before round; close and lock final accusation independently of round tally",
+    "final_accusation": "GM manually records group decision; no automatic top-N or majority cutoff; never reveal correct set before final"
+  },
+  "visibility": {
+    "public": "names, portraits, public introductions, released clues and public map",
+    "private": "each unit's own role card only; never send other role secrets or solution to client",
+    "gm": "all private content, reserves, solution and secret map; server authorization required"
+  },
+  "clues": {
+    "source": "Digitala_ledtradar/L01.png–L10.png and R01.png–R05.png, original PDF renders",
+    "release_order": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "symbol_assets": [
+      "L05.png",
+      "L06.png",
+      "L10.png"
+    ],
+    "never_retype_or_replace_symbols": true
+  }
+}

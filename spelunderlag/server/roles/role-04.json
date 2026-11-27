@@ -1,0 +1,37 @@
+{
+  "roleId": "role-04",
+  "introduction": "Berätta att ni är nya i julpostens tjänst och sköter brev, önskelistor och blanketter. Hildur kan presentera hela familjen.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "ERT ALIBI",
+      "text": "Vi har huvudsakligen arbetat med julposten i\nentréhallen, förutom när vi deltog i\njulklappsutdelningen."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD NI FAKTISKT GJORDE",
+      "text": "18.00–18.03\nTomten är i matsalen under hela den inledande\njulmelodin. Ottilia är också där.\nOmkring 18.18\nEster fyller själv i och lämnar in blanketten för ärende 24.\n18.34–18.38\nNi diskuterar postavgifter med Sigvard i entréhallen\nunder hela ”Julens fröjd”.\nSenare under kvällen\nNi ser Ester lämna med en tom silverdekorerad\npaketsläde."
+    },
+    {
+      "key": "secrets",
+      "heading": "ERA HEMLIGHETER",
+      "text": "Ni har öppnat årets stygglista och läckt\njulkorrespondens. Ni vill inte att någon ska få veta\nhur nyfikna ni varit. Ni är nya i tjänsten och känner\ninte till tidigare års listor."
+    },
+    {
+      "key": "observations",
+      "heading": "ERA OBSERVATIONER",
+      "text": "P7 är en gemensam arbetsstation, inte en personlig\nbeteckning. Ni såg vem som lämnade ärende 24,\nmen känner inte till symbolernas betydelse eller\ninnehållets verkan."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD NI VET OM ANDRA",
+      "text": "Årets lista innehåller Agda, Balthazar, Konrad,\nSigvard, Herbert, Ottilia och Gottfrid. Ni vet inte hur\nlänge någon varit med. Sigvard kan bekräfta ert alibi\nunder visan."
+    },
+    {
+      "key": "goal",
+      "heading": "ERT MÅL",
+      "text": "Skydda postens rykte, jämför vittnesmålen om\ntomten och hjälp andra att förstå ärende 24 och\narbetsstationen P7."
+    }
+  ],
+  "sourcePage": 4
+}

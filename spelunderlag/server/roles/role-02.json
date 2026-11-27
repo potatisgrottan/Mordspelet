@@ -1,0 +1,37 @@
+{
+  "roleId": "role-02",
+  "introduction": "Presentera er som herrgårdens slädexperter. Berätta om slädbygge, renar och Ludvigs entusiastiska inspektioner.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "ERT ALIBI",
+      "text": "Vi har arbetat med slädar och stallet under kvällen,\nmed ett avbrott för julklappsutdelningen."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD NI FAKTISKT GJORDE",
+      "text": "17.45\nVid stallet.\n18.00–18.03\nJulklappsutdelning.\n18.17–18.29\nArbete vid stallet.\n18.30–18.32\nSer en till synes sovande tomte vid gångvägen. Inga horn\npå huvudet.\n18.34–18.38\nVid stallet med Gottfrid under hela visan ”Julens fröjd”.\n18.39\nDen stora julsläden är tom.\n18.46\nSer Ester återvända med den tomma silverdekorerade\npaketsläden."
+    },
+    {
+      "key": "secrets",
+      "heading": "ERA HEMLIGHETER",
+      "text": "Ni har utfärdat falska renkörkort. Ni har dessutom\nen obetald fordran som ni gärna vill få reglerad.\nBalthazar står på årets stygglista."
+    },
+    {
+      "key": "observations",
+      "heading": "ERA OBSERVATIONER",
+      "text": "Ni känner till renhornsdekorationerna. Det finns en\nstor dekorativ julsläde och två mindre paketslädar; den\nsilverdekorerade används främst vid P7. Tomten vid\ngångvägen hade inga horn när ni såg honom."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD NI VET OM ANDRA",
+      "text": "Gottfrid kan bekräfta att ni var i stallet under visan.\nEster hade den silverdekorerade paketsläden när\nhon återvände; ni såg inte vad den tidigare hade\nburit."
+    },
+    {
+      "key": "goal",
+      "heading": "ERT MÅL",
+      "text": "Hjälp till att reda ut tiderna, slädarna och renhornen.\nUndvik att göra renkörkorten till kvällens stora\nsamtalsämne."
+    }
+  ],
+  "sourcePage": 2
+}

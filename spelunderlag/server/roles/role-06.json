@@ -1,0 +1,37 @@
+{
+  "roleId": "role-06",
+  "introduction": "Berätta om julens budget, ditt ansvar för ekonomin och din förmåga att få även en storslagen jul att gå ihop på papperet.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag har sysslat med julens räkenskaper. Under visan\nJulens fröjd diskuterade jag postavgifter med\nfamiljen Brevsnok i entréhallen."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "Under kvällen\nDu arbetar med julens ekonomiska angelägenheter.\n18.34–18.38\nDu befinner dig i entréhallen tillsammans med familjen\nBrevsnok under hela visan Julens fröjd."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du har överfakturerat och dolt betalningar i julens\nräkenskaper. Du känner till att Algot Rask fått 40\nkronor för ett juluppdrag; utgiften har dolts under\ndiverse transporter. Du står på årets stygglista."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du känner igen betalningen och kan koppla\nunderskriften A. Rask till Algot Rask. Du bär en\nmörkblå rock."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Familjen Brevsnok kan bekräfta ditt alibi. Eleonora har\ninsyn i ekonomin och kan ha upptäckt avvikelser. Du\nvet inte vad som hände ute under visan."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Skydda ditt ekonomiska rykte, men hjälp till att reda\nut betalningen när den blir relevant. Använd ditt\nverkliga alibi om du blir misstänkt."
+    }
+  ],
+  "sourcePage": 6
+}

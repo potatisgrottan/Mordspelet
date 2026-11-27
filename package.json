@@ -1,14 +1,17 @@
 {
-  "name": "graddnos-rollkort",
+  "name": "bjallerholm-mordspelet",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --conditions=react-server --experimental-strip-types --test tests/acceptance.test.ts src/lib/db/__tests__/mock-store.test.ts",
+    "verify-data": "node teknik/verify-data.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -20,5 +23,7 @@
     "@types/react-dom": "^19.2.0",
     "typescript": "^5.8.3"
   },
-  "engines": { "node": ">=20.9.0" }
+  "engines": {
+    "node": ">=20.9.0"
+  }
 }

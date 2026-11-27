@@ -1,0 +1,37 @@
+{
+  "roleId": "role-08",
+  "introduction": "Berätta om dina mekaniska uppfinningar, ditt samarbete med Alexis och dina stora planer för en modernare jul.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag har arbetat med våra uppfinningar under kvällen.\nJag var borta en kort stund för att få lite luft, men i\növrigt sysslade jag med vårt arbete."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "Under kvällen\nDu ägnar dig åt uppfinningarna och julfirandet.\n18.30–18.40\nDu är borta från Alexis.\n18.35\nDu finner tomten liggande vid gångvägen. Du dödar\nhonom med herrgårdens renhorn och lämnar honom\nmed hornen på huvudet och rödfärgad näsa. Därefter\nlämnar du platsen."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du dödade mannen du trodde var tomten. Efter\nfiaskot med din mekaniska julbock 1868 har du i\nnitton år stått på stygglistan, fått en potatis varje jul\noch fått dina överklaganden avslagna. Du ville\nhämnas."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du såg tomten ligga vid gångvägen innan du angrep\nhonom. Du vet inte varför han redan låg där. Du\nlämnade honom vid gångvägen, inte i den stora\njulsläden. Du bär en mörkblå rock."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Alexis vet att du varit frustrerad över julklapparna och\natt du var borta en stund, men känner inte till vad du\nfaktiskt gjorde. Du känner inte till någon annans\neventuella brott."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Undvik att bli avslöjad. Försvara ditt alibi och försök\nförstå varför kroppen hittades på en annan plats. Du\nfår inte hitta på nya bevis eller låtsas veta sådant du\ninte har sett."
+    }
+  ],
+  "sourcePage": 8
+}

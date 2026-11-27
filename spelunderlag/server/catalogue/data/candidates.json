@@ -1,0 +1,106 @@
+[
+  {
+    "id": "role-01",
+    "characterId": "agda-julknas",
+    "name": "Agda Julknas",
+    "realName": "Jossan",
+    "title": "Leksaksmästarinna",
+    "portrait": "/portraits/agda-julknas.webp"
+  },
+  {
+    "id": "role-02",
+    "characterId": "balthazar-snoslir",
+    "name": "Balthazar Snöslir",
+    "realName": "Martin",
+    "title": "Kunglig slädmästare",
+    "portrait": "/portraits/balthazar-snoslir.webp"
+  },
+  {
+    "id": "role-03",
+    "characterId": "konrad-degbuk",
+    "name": "Konrad Degbuk",
+    "realName": "Gustav",
+    "title": "Pepparkaksbagare",
+    "portrait": "/portraits/konrad-degbuk.webp"
+  },
+  {
+    "id": "role-04",
+    "characterId": "hildur-brevsnok",
+    "name": "Hildur Brevsnok",
+    "realName": "Cecilia",
+    "title": "Kunglig julpostmästarinna",
+    "portrait": "/portraits/hildur-brevsnok.webp"
+  },
+  {
+    "id": "role-05",
+    "characterId": "ester-paketsnore",
+    "name": "Ester Paketsnöre",
+    "realName": "Jessica",
+    "title": "Paketmästarinna",
+    "portrait": "/portraits/ester-paketsnore.webp"
+  },
+  {
+    "id": "role-06",
+    "characterId": "sigvard-myntsnal",
+    "name": "Sigvard Myntsnål",
+    "realName": "Mattias",
+    "title": "Julfinansiär",
+    "portrait": "/portraits/sigvard-myntsnal.webp"
+  },
+  {
+    "id": "role-07",
+    "characterId": "eleonora-guldgrot",
+    "name": "Eleonora Guldgröt",
+    "realName": "Marie-Louise",
+    "title": "Investerare och kassaföreståndarinna",
+    "portrait": "/portraits/eleonora-guldgrot.webp"
+  },
+  {
+    "id": "role-08",
+    "characterId": "herbert-sprakman",
+    "name": "Herbert Sprakman",
+    "realName": "Hugo",
+    "title": "Professor & uppfinnare",
+    "portrait": "/portraits/herbert-sprakman.webp"
+  },
+  {
+    "id": "role-09",
+    "characterId": "alexis-bjallerknorr",
+    "name": "Alexis Bjällerknorr",
+    "realName": "Epri",
+    "title": "Instrumentmakare & bjällermästare",
+    "portrait": "/portraits/alexis-bjallerknorr.webp"
+  },
+  {
+    "id": "role-10",
+    "characterId": "beata-von-julstjarna",
+    "name": "Beata von Julstjärna",
+    "realName": "Britt-Marie",
+    "title": "Godsets grevinna",
+    "portrait": "/portraits/beata-von-julstjarna.webp"
+  },
+  {
+    "id": "role-11",
+    "characterId": "ottilia-skvallersparv",
+    "name": "Ottilia Skvallersparv",
+    "realName": "Ellinor",
+    "title": "Journalist vid Bjällerholms Skandaltidning",
+    "portrait": "/portraits/ottilia-skvallersparv.webp"
+  },
+  {
+    "id": "role-12",
+    "characterId": "gottfrid-nyckelknippa",
+    "name": "Gottfrid Nyckelknippa",
+    "realName": "Kristoffer",
+    "title": "Hovmästare och nyckelförvaltare",
+    "portrait": "/portraits/gottfrid-nyckelknippa.webp"
+  },
+  {
+    "id": "role-13",
+    "characterId": "hilma-dammvippa",
+    "name": "Hilma Dammvippa",
+    "realName": "Linn",
+    "title": "Herrgårdsmästarinna",
+    "portrait": "/portraits/hilma-dammvippa.webp"
+  }
+]

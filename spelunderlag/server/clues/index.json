@@ -1,0 +1,92 @@
+[
+  {
+    "id": "L01",
+    "title": "Fyndprotokoll",
+    "type": "ordinary",
+    "recommendedAct": 1
+  },
+  {
+    "id": "L02",
+    "title": "Årets stygglista",
+    "type": "ordinary",
+    "recommendedAct": 1
+  },
+  {
+    "id": "L03",
+    "title": "Gårdsanteckningar",
+    "type": "ordinary",
+    "recommendedAct": 2
+  },
+  {
+    "id": "L04",
+    "title": "Musikprotokoll",
+    "type": "ordinary",
+    "recommendedAct": 2
+  },
+  {
+    "id": "L05",
+    "title": "Anmärkning från julserveringen",
+    "type": "ordinary",
+    "recommendedAct": 2
+  },
+  {
+    "id": "L06",
+    "title": "Rekvisitionsblankett",
+    "type": "ordinary",
+    "recommendedAct": 2
+  },
+  {
+    "id": "L07",
+    "title": "Kvittens",
+    "type": "ordinary",
+    "recommendedAct": 2
+  },
+  {
+    "id": "L08",
+    "title": "Kroppsundersökning",
+    "type": "ordinary",
+    "recommendedAct": 2
+  },
+  {
+    "id": "L09",
+    "title": "Avslagsbeslut",
+    "type": "ordinary",
+    "recommendedAct": 3
+  },
+  {
+    "id": "L10",
+    "title": "Meddelande från julkansliet",
+    "type": "ordinary",
+    "recommendedAct": 3
+  },
+  {
+    "id": "R01",
+    "title": "Observationerna vid gångvägen",
+    "type": "reserve",
+    "recommendedAct": null
+  },
+  {
+    "id": "R02",
+    "title": "Närvaroprotokollet",
+    "type": "reserve",
+    "recommendedAct": null
+  },
+  {
+    "id": "R03",
+    "title": "Julpostens ärenderegister",
+    "type": "reserve",
+    "recommendedAct": null
+  },
+  {
+    "id": "R04",
+    "title": "Paketslädarnas inventering",
+    "type": "reserve",
+    "recommendedAct": null
+  },
+  {
+    "id": "R05",
+    "title": "Julreportagets anteckningar",
+    "type": "reserve",
+    "recommendedAct": null
+  }
+]

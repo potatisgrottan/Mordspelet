@@ -1,0 +1,37 @@
+{
+  "roleId": "role-11",
+  "introduction": "Berätta om tidningen, ditt julreportage och din passion för att avslöja märkligheter i societeten.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag samlade material till mitt julreportage. Jag var i\nmatsalen under den första melodin och pratade\nsenare med Eleonora i salongen."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "18.00–18.03\nDu ser tomten i matsalen under hela den inledande\njulmelodin. Familjen Brevsnok är också där.\n18.25\nDu ser tomten igen.\n18.40–18.50\nDu samtalar med Eleonora i salongen."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du har fabricerat ett reportage och tänker publicera\nden läckta stygglistan. Du står själv på årets lista och\nvill inte att din journalistiska trovärdighet ifrågasätts."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du är säker på att tomten var i matsalen under hela\nförsta melodin. Om andra säger att tomten var i ett\nannat rum samtidigt, jämför deras tidsuppgifter med\ndina egna."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Brevsnok kan bekräfta observationen i matsalen.\nEleonora kan bekräfta ert senare samtal. Du har inte\nsjälv bevittnat vad som hände vid gångvägen."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Samla fakta till ett sensationellt men korrekt\nreportage. Ställ frågor om vittnesmål som inte går\nihop och håll dina egna journalistiska snedsteg\ndiskreta."
+    }
+  ],
+  "sourcePage": 11
+}

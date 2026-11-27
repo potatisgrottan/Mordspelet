@@ -1,0 +1,37 @@
+{
+  "roleId": "role-07",
+  "introduction": "Berätta om dina investeringar, din roll i julens ekonomi och din talang för att granska räkenskaper.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag har ägnat kvällen åt julfirandet och ekonomin.\nJag var i salongen vid den första melodin och\nsamtalade senare med Ottilia."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "18.00–18.03\nDu är i salongen tillsammans med familjen Julknas och\nser tomten där under den inledande melodin.\n18.40–18.50\nDu samtalar med Ottilia i salongen."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du har upptäckt ekonomiska avvikelser och tagit\nkopior av betalningskvitton utan att berätta det. Du\nvill inte att ditt ekonomiska arbete eller din egen\nhantering av räkenskaperna ska granskas alltför noga."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du känner igen handlingar som rör Algot Rask och de\novanliga julbetalningarna. Du kan bekräfta Julknas\nuppgift om tomten i salongen under den inledande\nmelodin."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Sigvard har hanterat julens betalningar. Familjen\nJulknas delar din observation i salongen. Ottilia kan\nbekräfta ert senare samtal."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Red ut de märkliga betalningarna och jämför\nvittnesuppgifter om tomten. Skydda ditt rykte utan\natt undanhålla de fakta som utredningen behöver."
+    }
+  ],
+  "sourcePage": 7
+}

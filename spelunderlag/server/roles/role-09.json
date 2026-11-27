@@ -1,0 +1,37 @@
+{
+  "roleId": "role-09",
+  "introduction": "Berätta om ditt hantverk, bjällrorna, speldosorna och ditt samarbete med Herbert.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag arbetade med våra konstruktioner. Under hela\nJulens fröjd visade jag en mekanisk speldosa för\nTure Julfrid i arbetsrummet."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "Under kvällen\nDu sysslar med uppfinningar och instrument.\n18.30–18.40\nHerbert är borta från dig. Du vet inte var han är under\ndenna stund.\n18.34–18.38\nDu besiktigar en mekanisk speldosa med Ture Julfrid i\narbetsrummet under hela Julens fröjd."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du har kopierat delar av andras konstruktioner och\nförsökt dölja att en av dina uppfinningar inte fungerar\nsom utlovat. Du vill inte att detta blir känt."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du bär en mörkblå rock. Du vet att Herbert\nåterkommande fått en potatis i julklapp och blivit på\ndåligt humör av det. Du känner inte till hela historien\nbakom hans stygglista."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Ture kan styrka ditt alibi. Julknas kan vara\nmisstänksamma mot ditt hantverk. Du har utgått från\natt Herbert sysslade med ert arbete, men kan inte\nstyrka vad han gjorde när han var borta."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Skydda ditt anseende som uppfinnare och bidra med\nvad du faktiskt vet. Skilj på vad du tror om Herbert\noch vad du själv har bevittnat."
+    }
+  ],
+  "sourcePage": 9
+}

@@ -1,0 +1,37 @@
+{
+  "roleId": "role-01",
+  "introduction": "Berätta om er leksaksverkstad, era märkvärdiga uppfinningar och Alfreds tvivelaktiga kvalitetskontroller. Ni är på godset för julens leksaker.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "ERT ALIBI",
+      "text": "Vi har huvudsakligen hållit till i salongen och arbetat\nmed leksaker och inventering under kvällen."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD NI FAKTISKT GJORDE",
+      "text": "17.30–19.00\nSalongen och leksaksinventeringen är er huvudsakliga\nsyssla.\n18.00–18.03\nNi ser tomten i salongen i samband med den inledande\njulmelodin. Eleonora är också där."
+    },
+    {
+      "key": "secrets",
+      "heading": "ERA HEMLIGHETER",
+      "text": "Ni har sålt reparerade, begagnade leksaker som\nfabriksnya. Ni misstänker dessutom att Alexis har\nkopierat era idéer. Agda finns på årets stygglista."
+    },
+    {
+      "key": "observations",
+      "heading": "ERA OBSERVATIONER",
+      "text": "Tomten bar ett guldfärgat spänne. Snöflingesigillet på\npaketen hade små förgreningar och skimrade i ljuset. Han\nanlände under den inledande melodin och hann lämna\npaket innan den var slut."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD NI VET OM ANDRA",
+      "text": "Eleonora kan bekräfta ert vittnesmål om salongen.\nNi misstror Alexis i affärsfrågor, men har inte sett\nhenne begå något brott."
+    },
+    {
+      "key": "goal",
+      "heading": "ERT MÅL",
+      "text": "Ta reda på varför julen spårat ur. Skydda\nverkstadens rykte, jämför tomteobservationer och\nberätta vad ni såg när någon frågar."
+    }
+  ],
+  "sourcePage": 1
+}

@@ -1,0 +1,37 @@
+{
+  "roleId": "role-12",
+  "introduction": "Berätta om ditt ansvar för nycklar, inventarier och herrgårdens praktiska skötsel.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag skötte godsets praktiska sysslor. Under hela\nJulens fröjd var jag med familjen Snöslir vid stallet."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "18.15\nDu ser tomten.\n18.34–18.38\nDu är vid stallet tillsammans med Snöslir under hela\nJulens fröjd.\nEfter 18.38\nDu ser en liggande gestalt med horn på huvudet vid\ngångvägen.\nOmkring 18.43\nDu ser den silverdekorerade paketsläden lastad vid den\nstora julsläden."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du har sålt av herrgårdens dekorationer och ändrat\ninventarielistan för att dölja det. Du står på årets\nstygglista. Du vill inte bli beskylld för att ha orsakat\nnågot som du inte har gjort."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du känner till godsets inventarier,\nrenhornsdekorationer och paketslädar. Du bär en\nmörkblå rock. Du kunde inte avgöra vad paketsläden\nvar lastad med."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Snöslir kan styrka ditt alibi under visan. Familjen\nkänner också till slädarna. Hilma har insyn i hushållets\npraktiska sysslor och kan ha lagt märke till ändringar i\ninventarierna."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Hjälp till att fastställa när och var tomten befann sig\noch hur slädarna användes. Skydda ditt rykte som\nnyckelförvaltare."
+    }
+  ],
+  "sourcePage": 12
+}

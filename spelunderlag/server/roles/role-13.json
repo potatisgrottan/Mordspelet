@@ -1,0 +1,37 @@
+{
+  "roleId": "role-13",
+  "introduction": "Berätta om ditt ansvar för hushållet, julförberedelserna och din förmåga att hålla reda på allt som händer på godset.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag har ägnat kvällen åt hushållets sysslor. Under\nJulens fröjd befann jag mig vid köksfönstret."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "Under serveringen\nDu ser Ester överlämna koppen märkt P7 till tomten.\n18.34–18.38\nFrån köksfönstret ser du en person i blå rock vid en\nliggande gestalt i snön på gångvägen. Personen gör en\nhäftig rörelse med ett större föremål. Du ser inte\nansiktet."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du har flyttat julklappar utan att berätta det. Du har\ndessutom granskat Gottfrids hantering av godsets\ninventarier, eftersom du misstänker att något inte\nstämmer."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du kan bara säga att rocken var blå. Du såg ingen\nsärskild söm, lagning eller annan detalj som kan\nidentifiera personen. Du såg inte exakt vad det större\nföremålet var."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Du vet vem som gav tomten kopp P7. Gottfrid har\nhand om inventarierna, men din misstanke om honom\ngäller hushållets saker, inte ett bevittnat mord."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Berätta vad du såg vid serveringen och gångvägen när\ndet efterfrågas. Var noggrann med vad du faktiskt\nkunde se, och låt andra jämföra sina alibin."
+    }
+  ],
+  "sourcePage": 13
+}

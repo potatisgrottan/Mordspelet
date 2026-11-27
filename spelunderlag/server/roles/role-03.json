@@ -1,0 +1,37 @@
+{
+  "roleId": "role-03",
+  "introduction": "Berätta om er bakning, familjens pepparkakor och era kulinariska ambitioner. Ni ansvarar för julens bakverk och medverkar i serveringen.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "ERT ALIBI",
+      "text": "Vi har huvudsakligen varit i köket och arbetat med\njulbaket och serveringen."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD NI FAKTISKT GJORDE",
+      "text": "Under kvällen\nNi arbetar i köket med julbak och förberedelser.\nFöre serveringen\nNi ser Ester med en liten ovanlig flaska. Därefter har hon\nhand om den särskilt märkta koppen P7.\nVid serveringen\nNi lägger märke till ett silverglänsande halvmåneformat\nmärke i koppen P7."
+    },
+    {
+      "key": "secrets",
+      "heading": "ERA HEMLIGHETER",
+      "text": "Ni har fuskat med pepparkakorna och använt\nbilligare alternativ i serveringen än vad gästerna\nförväntar sig. Konrad står på årets stygglista."
+    },
+    {
+      "key": "observations",
+      "heading": "ERA OBSERVATIONER",
+      "text": "Ni har sett den lilla flaskan och koppen P7, men vet\ninte vad flaskan innehöll, vad märket betyder eller\nvad som senare hände med koppen."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD NI VET OM ANDRA",
+      "text": "Ester hanterade flaskan och P7. Någon annan kan ha\nsett vem som fick koppen; det har ni inte själva\nbevittnat."
+    },
+    {
+      "key": "goal",
+      "heading": "ERT MÅL",
+      "text": "Försvara familjens bakverk och hjälp till att reda ut\nvad som hände under serveringen. Dela era\nobservationer även om ni helst vill slippa frågor om\nråvarorna."
+    }
+  ],
+  "sourcePage": 3
+}

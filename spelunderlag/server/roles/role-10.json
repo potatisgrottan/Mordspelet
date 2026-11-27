@@ -1,0 +1,37 @@
+{
+  "roleId": "role-10",
+  "introduction": "Berätta om godsets historia, dina jultraditioner och ditt ansvar för att firandet håller den höga standard som gästerna förväntar sig.",
+  "sections": [
+    {
+      "key": "alibi",
+      "heading": "DITT ALIBI",
+      "text": "Jag har ägnat kvällen åt julfirandet och godsets\nangelägenheter. Jag har inget säkert vittne som kan\nstyrka varje minut."
+    },
+    {
+      "key": "actualActions",
+      "heading": "VAD DU FAKTISKT GJORDE",
+      "text": "Under kvällen\nDu deltar i julfirandet och sköter godsets\nangelägenheter. Inget mer exakt sammanhängande alibi\när fastställt."
+    },
+    {
+      "key": "secrets",
+      "heading": "DINA HEMLIGHETER",
+      "text": "Du känner till hemliga betalningar och avtal med\nAlgot Rask för julens angelägenheter. Du vill hålla\ndetta utanför den offentliga diskussionen. Du minns\nockså fiaskot med Herberts mekaniska julbock vid\njulutsmyckningen 1868."
+    },
+    {
+      "key": "observations",
+      "heading": "DINA OBSERVATIONER",
+      "text": "Du kan koppla Algot Rasks namn till godsets\njuluppdrag. Du minns vad som hände 1868, men vet\ninte vilka följder det fick för Herbert under åren\ndärefter."
+    },
+    {
+      "key": "knowledgeOfOthers",
+      "heading": "VAD DU VET OM ANDRA",
+      "text": "Sigvard har hanterat pengar och Eleonora har insyn i\nräkenskaperna. Herbert var inblandad i julfiaskot\n1868. Du vet inte att han varit på stygglistan i nitton\når."
+    },
+    {
+      "key": "goal",
+      "heading": "DITT MÅL",
+      "text": "Skydda godsets anseende. Hjälp utredningen med vad\ndu vet om Algot och 1868 när dessa frågor kommer\nupp, utan att gissa om senare händelser."
+    }
+  ],
+  "sourcePage": 10
+}

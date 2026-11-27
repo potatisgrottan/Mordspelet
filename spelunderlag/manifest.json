@@ -1,0 +1,535 @@
+{
+  "source_archive": "Bjallerholm_Digitalt_spelunderlag_10_3.zip",
+  "note": "Source bytes unchanged. public/ relocated to server/catalogue/; original readme retained as historical, do not follow old path suggestions. Fyndbild requires L01 or GM. Candidate IDs use role IDs. Reference files not deployed.",
+  "counts": {
+    "roles": 13,
+    "players": 19,
+    "portraits": 22,
+    "ordinary_clues": 10,
+    "reserve_clues": 5
+  },
+  "files": [
+    {
+      "source": "LAS_MIG.md",
+      "path": "ORIGINAL_LAS_MIG.md",
+      "sha256": "0f08930eeb4935d20ba5098699947d8596463f48305c8a455848cf0a0184643e",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/Spelledarmanus_och_playbook.pdf",
+      "path": "reference/Spelledarmanus_och_playbook.pdf",
+      "sha256": "9823526b4606d03483aeba8ca84f230ace3b54be83f5e22db2feaff99ae35e57",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/Regelbok.pdf",
+      "path": "reference/Regelbok.pdf",
+      "sha256": "02ce3b121a491d4786d29c3126667160c19ef1e1553e6f46a3b54849b4563873",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/13_rollkort.pdf",
+      "path": "reference/13_rollkort.pdf",
+      "sha256": "06e184bbe594ca0c9cf6ac54bca666da85bcc58dfcd45f1ae5dae4a6716ab97e",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/Introduktionspresentation.pptx",
+      "path": "reference/Introduktionspresentation.pptx",
+      "sha256": "d09b95b21669de88e8854373fd0380d58c18d75c1bc5b03cf8f0e5e3cb97fdca",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/Introduktionspresentation.pdf",
+      "path": "reference/Introduktionspresentation.pdf",
+      "sha256": "9d85025d308044f876b5dc1ff686f2844fd53641fc580a8ff8e48415735a53fd",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/10_ordinarie_ledtradar.pdf",
+      "path": "reference/10_ordinarie_ledtradar.pdf",
+      "sha256": "13520a75bcbd0605480f0efa83c5b9e090511a10ec385eb45d9128bf3f9f0b20",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "reference/5_reservledtradar.pdf",
+      "path": "reference/5_reservledtradar.pdf",
+      "sha256": "240e7ff261673db3d9dc1f8b52d716861327223eb223a915561f35d40413bd50",
+      "access": "reference_only_do_not_deploy"
+    },
+    {
+      "source": "server/game-config.json",
+      "path": "server/game-config.json",
+      "sha256": "ac58234bf14a326d1365a5c62110773f46c9073666ccf5e8abc195ff7fface40",
+      "access": "gm_or_final_or_internal"
+    },
+    {
+      "source": "server/clues/L05.png",
+      "path": "server/clues/L05.png",
+      "sha256": "2253e70a0d2e4594aeff79d3c8605d358eb939373ad5dd10fc5b4c150a94358c",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L02.json",
+      "path": "server/clues/L02.json",
+      "sha256": "e042d7a2609edd3dc9add09bf5916c894e9d46f24ed7794d40828883be33bc6c",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L03.png",
+      "path": "server/clues/L03.png",
+      "sha256": "6998e0ecabb1f2e8ae7648a52787f4002810c1d02fd2e4ea73f167e233362ec2",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L03.json",
+      "path": "server/clues/L03.json",
+      "sha256": "3e1d2b014c616bcd580474189e739cf6dfbad428aeb7e9eb54296dd682ccd577",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L08.json",
+      "path": "server/clues/L08.json",
+      "sha256": "fb708ad482824cbe43ebda14ca5d53742fb524a7ac6ff5817d1c738a9b3fa441",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L10.png",
+      "path": "server/clues/L10.png",
+      "sha256": "ec47cb15ee35da5309ba7092902184546c5d0454c069156fab0aeda1c9e6da77",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L02.png",
+      "path": "server/clues/L02.png",
+      "sha256": "1a78abb0d7bfca32894a7522485aa80118978010470bb21e64e4fb8bf8e0f08a",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/index.json",
+      "path": "server/clues/index.json",
+      "sha256": "58b9c3bc847ab12f53d45efc3af5117eec1013654ed866a23352cf51238af3cf",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L04.png",
+      "path": "server/clues/L04.png",
+      "sha256": "7c379984eff6d9b357b11f9ee2fe36511fd8250d614139bd5f36955a1b304dc7",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R01.json",
+      "path": "server/clues/R01.json",
+      "sha256": "c2479e183ed7b13416129005ce840c190327de90ff307acb3bda798b817b05b9",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R03.json",
+      "path": "server/clues/R03.json",
+      "sha256": "d3bda4193c7c52b7b8effc41abd4e109d53c2a48517a3861c040f6e5ed70f0ed",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L10.json",
+      "path": "server/clues/L10.json",
+      "sha256": "b31fc185b50de744406fd5e2a595f3391184321fd532570fc41ec01bc82bcc39",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L07.png",
+      "path": "server/clues/L07.png",
+      "sha256": "3152de7c58bc8e009d8689decf9b5ec16e459bdd274ca88b4542e4c6c692b7eb",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L06.png",
+      "path": "server/clues/L06.png",
+      "sha256": "3726ccf4791cf9343dfbec86a63d43604d4bbd8163e7602d18fe5e8f76e01b91",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L01.png",
+      "path": "server/clues/L01.png",
+      "sha256": "e450d744c0f1b371467eb52a2486dafd565f64a4133c79332fb23a713803b751",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R05.png",
+      "path": "server/clues/R05.png",
+      "sha256": "9aed7daa04e229e8f66012b55f2289710389330783564fff96d7e0c373d3a5dc",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R01.png",
+      "path": "server/clues/R01.png",
+      "sha256": "70834f9d7ece3075e15b02c73ad6f493e476d1198f853472ee8513df0573a439",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L09.png",
+      "path": "server/clues/L09.png",
+      "sha256": "4b8f15deb8159e7073a15bc808acd10b9aa920d4d8788ebf7341756900b3d636",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L09.json",
+      "path": "server/clues/L09.json",
+      "sha256": "87bfc0a888558d7ed037d8b2f92fa0b695876fbf2c3406fe802294992345b269",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R04.json",
+      "path": "server/clues/R04.json",
+      "sha256": "ab6a126d74e91c0f50a113296d3adcf7a1e9c4d0d9398df402087029b3f00bd7",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R04.png",
+      "path": "server/clues/R04.png",
+      "sha256": "29e55727ef48e1bb33e78e49c84f046f9a895af9369ed276de01dc2df558eac3",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R02.png",
+      "path": "server/clues/R02.png",
+      "sha256": "a339ed72aec17d124065092d9730f7989380a4f3444e7420dd88fec5b4c3d16a",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L07.json",
+      "path": "server/clues/L07.json",
+      "sha256": "5881fe06445bde35998804825bc613af1bf551067b6be3bf6d7bbab7d1d97325",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R03.png",
+      "path": "server/clues/R03.png",
+      "sha256": "e013378347e697700042afb7eee0f571633f557c89df5cd1396ab132fff3f0ac",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R05.json",
+      "path": "server/clues/R05.json",
+      "sha256": "6a7c0141273a000654eac05baf7115b601fc3c47cbaf539365a304abb04b905d",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L04.json",
+      "path": "server/clues/L04.json",
+      "sha256": "22354ba23fe1a53780f380b5d71723ffdb06613d440904ed7d952093cc855955",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L06.json",
+      "path": "server/clues/L06.json",
+      "sha256": "0677abe7d434e653f21a9b1c2b43d21f8614760db2dfd07dd56b361a9a4e66bd",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L05.json",
+      "path": "server/clues/L05.json",
+      "sha256": "49a4cbe1a78be5e360de19614dcec74ba8169d6de7ef008ec110d859b772b052",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L08.png",
+      "path": "server/clues/L08.png",
+      "sha256": "66dc067741bac774a4d372e0783b38f91b4c4be52d047d2e7d8cde8f0c9e69c8",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/R02.json",
+      "path": "server/clues/R02.json",
+      "sha256": "46fff6312965e739f032e16944c675b3e9136aa16af0a75f36c51e4a89e09526",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/clues/L01.json",
+      "path": "server/clues/L01.json",
+      "sha256": "14c71a0feeb3b962bc7563f89cd14a2094b435b52f127b119c3b48eb31bf2d7f",
+      "access": "gm_or_released"
+    },
+    {
+      "source": "server/roles/role-01.json",
+      "path": "server/roles/role-01.json",
+      "sha256": "3bbd563178ef030f6f80c1bb2345ae4f06c1f10876d468dab521436455838efe",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-02.json",
+      "path": "server/roles/role-02.json",
+      "sha256": "3274aec6b8208796f1767554d51f940d3dbc6beee7f8efb3257cbab18710a60e",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-13.json",
+      "path": "server/roles/role-13.json",
+      "sha256": "6ba138b155343497f0714ba2f5fa102ce1ec7be89f2d93901e4c5631ce17d0e5",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-12.json",
+      "path": "server/roles/role-12.json",
+      "sha256": "9b0c7516f9641c296a9e99fa6fd5c6718338b8b050ed37181d1037cd83a64b9a",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-07.json",
+      "path": "server/roles/role-07.json",
+      "sha256": "bb64551544b65596d7c085f5cdb0eb6e3c5e0dcc75e3a64926835ae85419706a",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-06.json",
+      "path": "server/roles/role-06.json",
+      "sha256": "1e0ddce19b17044cc452661bf3d77a7cba02818ea210a935c84309d49e84f4a2",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-08.json",
+      "path": "server/roles/role-08.json",
+      "sha256": "b7824304fbd26ba4fbda30ed89da7685e632690cef924f4e7431bfe5a54d5a48",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-10.json",
+      "path": "server/roles/role-10.json",
+      "sha256": "353a50b4da037b219a50ed97eec595faaf09b84c580533b7429961a4d93a7a9c",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-11.json",
+      "path": "server/roles/role-11.json",
+      "sha256": "25be7169563f15c28b5746ca3a103e8b121252e8710bc8873ff244c8c6297a82",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-03.json",
+      "path": "server/roles/role-03.json",
+      "sha256": "50615adfa5c13301d15248340e6f962c634dcf338bdc5b5374d049a912371484",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-04.json",
+      "path": "server/roles/role-04.json",
+      "sha256": "207bc424af54cda56d257ff9f7db82851e4932154ccbc75b0dbc346d5a3389da",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-05.json",
+      "path": "server/roles/role-05.json",
+      "sha256": "47a2c36c4267e4d50c345f1200f9ca991dfd9720625b7b14204ba8c93310fe09",
+      "access": "role_only"
+    },
+    {
+      "source": "server/roles/role-09.json",
+      "path": "server/roles/role-09.json",
+      "sha256": "5aa416cdd84793413b002fade7d39e4804334e703eeff2965a90280a42686c0e",
+      "access": "role_only"
+    },
+    {
+      "source": "server/gm/algot-rask.webp",
+      "path": "server/gm/algot-rask.webp",
+      "sha256": "cf52f5f7c82c9c1847d4745b81ff8f189b0f69f435961385e94e07a67bdfb642",
+      "access": "gm_or_final_or_internal"
+    },
+    {
+      "source": "server/gm/facit.json",
+      "path": "server/gm/facit.json",
+      "sha256": "42aca1bf55d70fbb13b76a63d6a6cd2be15140899f86b52bb963aa6735036177",
+      "access": "gm_or_final_or_internal"
+    },
+    {
+      "source": "server/gm/manus.json",
+      "path": "server/gm/manus.json",
+      "sha256": "1d999c24e4f5a406944d39055ba39fdb0588c28dd3ba98d8c7978bfbacbe50cb",
+      "access": "gm_or_final_or_internal"
+    },
+    {
+      "source": "server/gm/karta-hemlig.png",
+      "path": "server/gm/karta-hemlig.png",
+      "sha256": "aef4ecd8c1546facbf5de21b094f90fb897e18e57815131c2cf411bea878c404",
+      "access": "gm_or_final_or_internal"
+    },
+    {
+      "source": "server/gm/riktiga-tomten.webp",
+      "path": "server/gm/riktiga-tomten.webp",
+      "sha256": "292daea92fab69d1f498559ddcf33066cbbe1cf4aede85e59322476d88a8f41c",
+      "access": "gm_or_final_or_internal"
+    },
+    {
+      "source": "public/data/host.json",
+      "path": "server/catalogue/data/host.json",
+      "sha256": "78c197e199da038c3a9848f94dc59c6fd1d60ab5a44bcd802601e73548c32156",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/data/candidates.json",
+      "path": "server/catalogue/data/candidates.json",
+      "sha256": "c981c887b2b6b3f2f96bd856b3794ad48ab5337f575527012b983b716a2f0d5c",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/data/roles.json",
+      "path": "server/catalogue/data/roles.json",
+      "sha256": "ffc3cfe3417cce34cd774b74b57598dcd510d4c3a3d2b784e1c5b6bfa81c9194",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/data/rules.json",
+      "path": "server/catalogue/data/rules.json",
+      "sha256": "212d4b4fafe928698c2c06ae640154f2fad95351f8fbce0233988ac3a27b16a9",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/signe-degbuk.webp",
+      "path": "server/catalogue/portraits/signe-degbuk.webp",
+      "sha256": "97e725430bf9b17540748c0747f0e78cbe0cc313c1644870c1c7d5098ebc4477",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/eleonora-guldgrot.webp",
+      "path": "server/catalogue/portraits/eleonora-guldgrot.webp",
+      "sha256": "bd27589a08e0eb5ed877d941043efa774314f24ceb070e202879b2a837b76b3d",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/ester-paketsnore.webp",
+      "path": "server/catalogue/portraits/ester-paketsnore.webp",
+      "sha256": "cf0cbe96aba3b8d5a311e5ef2cf9438959dbfc51a5a8d77bcad8d2d06c2b13f1",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/alfred-julknas.webp",
+      "path": "server/catalogue/portraits/alfred-julknas.webp",
+      "sha256": "da5074b78e9764dab69182e3a682cf32b06bf19fe332c1457db0f9ac595f6e08",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/balthazar-snoslir.webp",
+      "path": "server/catalogue/portraits/balthazar-snoslir.webp",
+      "sha256": "c507332cc6e80dd2b2d5da977f1ad8d670827772efd1a32b1854d7e43035c31d",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/marta-brevsnok.webp",
+      "path": "server/catalogue/portraits/marta-brevsnok.webp",
+      "sha256": "5d863a0670ce4d82c9e6a5bb60585a7fb6cd718df69636fd0728309ad55104f3",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/herbert-sprakman.webp",
+      "path": "server/catalogue/portraits/herbert-sprakman.webp",
+      "sha256": "04962218ebbd7671530b1ccdfa353e784c92419e93ad9dacf8af14bb4d0b03b2",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/hilma-dammvippa.webp",
+      "path": "server/catalogue/portraits/hilma-dammvippa.webp",
+      "sha256": "3c29dcf4497a7d18979ef32ce2214d8c49274717f9b3bb3844e586121ba0d8bc",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/gottfrid-nyckelknippa.webp",
+      "path": "server/catalogue/portraits/gottfrid-nyckelknippa.webp",
+      "sha256": "630dc900cd46ce2116508fcfdc21b6bb2045510b1074db122d644a53b493cd10",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/sixten-brevsnok.webp",
+      "path": "server/catalogue/portraits/sixten-brevsnok.webp",
+      "sha256": "4c2766e141f61c6f2ebbca07eeeb20ed98181f8eaa7414c5e66bc2b3c873ef73",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/agda-julknas.webp",
+      "path": "server/catalogue/portraits/agda-julknas.webp",
+      "sha256": "c7aa20e23ddf66b62c4232cf0a82631a5371c0638f663c4aaae27c92a8de4952",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/beata-von-julstjarna.webp",
+      "path": "server/catalogue/portraits/beata-von-julstjarna.webp",
+      "sha256": "a2f62641d9032a7d309c1de4b5c39ea0a6d83420056f1d563571fc74c636e1f7",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/sigvard-myntsnal.webp",
+      "path": "server/catalogue/portraits/sigvard-myntsnal.webp",
+      "sha256": "8d5e3f0bda3ba203b1e7f05a01834d3acfdbdcb79a8fb31e5b4e225ec90053ca",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/ottilia-skvallersparv.webp",
+      "path": "server/catalogue/portraits/ottilia-skvallersparv.webp",
+      "sha256": "7b0200bff823f331c1c7548cd23048a9612ed9a3c67dd5d3251e657e6ff05af5",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/hedvig-degbuk.webp",
+      "path": "server/catalogue/portraits/hedvig-degbuk.webp",
+      "sha256": "fa2c60f462df9fb66ec0d679dfdfe961b90f1d1e7a5b4fe17729367b72dc11c9",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/konrad-degbuk.webp",
+      "path": "server/catalogue/portraits/konrad-degbuk.webp",
+      "sha256": "4c3114d4512c221dc1d6d359eeaae2a53c0a8603b1cd8ca3cb3f01b196d98893",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/ludvig-snoslir.webp",
+      "path": "server/catalogue/portraits/ludvig-snoslir.webp",
+      "sha256": "170081ef8cc42f0b117cfb013e5cfe85a33b8764dade1454396632ef8af5faba",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/ture-julfrid.webp",
+      "path": "server/catalogue/portraits/ture-julfrid.webp",
+      "sha256": "ab8743563be7d872e8f02c4e0fb5fda7dd37058510c29e6f2369f26c5614a18b",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/hildur-brevsnok.webp",
+      "path": "server/catalogue/portraits/hildur-brevsnok.webp",
+      "sha256": "fa95bd66298bfd6d0a848b14f3ca1e0cf7cfce8330ff42c784379ea38fc0b8c8",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/portraits/alexis-bjallerknorr.webp",
+      "path": "server/catalogue/portraits/alexis-bjallerknorr.webp",
+      "sha256": "949beb036e978bcb160f4847a87e2935f271824e6f56677228b27353ad411b1a",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/images/herrgard.webp",
+      "path": "server/catalogue/images/herrgard.webp",
+      "sha256": "0a52850333240cb506fe24ff885624f99eb5b9a020bd6c3af3c6530d645d3cd6",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/images/inbjudan.webp",
+      "path": "server/catalogue/images/inbjudan.webp",
+      "sha256": "a1190817e5cf1dfc8ac329174e00bd616db8245383c018163368cfa869e9e365",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/images/fyndbild.webp",
+      "path": "server/catalogue/images/fyndbild.webp",
+      "sha256": "ea324e1f3c1a86a493fbf31b814f199a76f3f5e8bc325c2306f8b94e7f34a66c",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/images/salong.webp",
+      "path": "server/catalogue/images/salong.webp",
+      "sha256": "264265c8af0b162cc76b3112ac4951a9265d54aa50d1d4b1b99d910ebb769d6d",
+      "access": "gate_or_role_or_gm"
+    },
+    {
+      "source": "public/images/karta.png",
+      "path": "server/catalogue/images/karta.png",
+      "sha256": "47e84f9c442fbe8349bfb9d20da63d9571ba35c02c7a4a6dae36993252089848",
+      "access": "gate_or_role_or_gm"
+    }
+  ]
+}

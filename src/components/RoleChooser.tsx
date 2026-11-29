@@ -188,7 +188,7 @@ export default function RoleChooser({
                 <span>Godsets värd & spelledare</span>
               </div>
               <div className="role-tile-candidate" style={{ color: "var(--gold)" }}>
-                PIN: 1143 ›
+                Spelledarinloggning ›
               </div>
             </div>
           </button>

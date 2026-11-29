@@ -56,7 +56,7 @@ export default function GmPinModal({ isOpen, onClose, mode = "live" }: Props) {
         <span className="ornament" aria-hidden="true">✦ ♜ ✦</span>
         <h2 id="gm-title">Ture Julfrids kontrollpanel</h2>
         <p>
-          Endast för kvällens spelledare. Ange spelledarkoden <strong>1143</strong> för att öppna kontrollpanelen ({mode.toUpperCase()}-läge).
+          Endast för kvällens spelledare. Ange din fyrsiffriga spelledarkod för att öppna kontrollpanelen ({mode.toUpperCase()}-läge).
         </p>
 
         <form onSubmit={handleLogin}>
@@ -66,7 +66,7 @@ export default function GmPinModal({ isOpen, onClose, mode = "live" }: Props) {
               autoFocus
               className="gate-input"
               style={{ width: "100%", textAlign: "center", fontSize: "1.4rem", letterSpacing: "0.25em" }}
-              placeholder="1143"
+              placeholder="••••"
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               disabled={busy}

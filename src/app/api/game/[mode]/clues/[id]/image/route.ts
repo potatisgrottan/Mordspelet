@@ -17,12 +17,7 @@ export async function GET(
   }
   const mode = modeParam as GameMode;
 
-  const playerSession = await getPlayerSession(mode);
   const gmSession = await getGmSession(mode);
-
-  if (!playerSession && !gmSession) {
-    return new NextResponse("Unauthorized", { status: 401 });
-  }
 
   if (!gmSession) {
     // Verify clue is currently revealed

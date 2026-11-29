@@ -17,16 +17,14 @@ export async function GET(
   }
   const mode = modeParam as GameMode;
 
-  const playerSession = await getPlayerSession(mode);
-  const gmSession = await getGmSession(mode);
-
-  if (!playerSession && !gmSession) {
-    return new NextResponse("Unauthorized", { status: 401 });
-  }
-
   // Permission rules
-  if (kind === "image" && id === "fyndbild") {
+  if (kind === "portrait") {
+    // Character portraits are public for character selection, gallery, and voting
+  } else if (kind === "image" && id === "karta") {
+    // Manor map is public for the guests
+  } else if (kind === "image" && id === "fyndbild") {
     // Fyndbild is only visible if L01 is revealed or user is GM
+    const gmSession = await getGmSession(mode);
     if (!gmSession) {
       const gameState = await db.getGameState(mode);
       const statuses = await db.getClueStatuses(gameState.id);
@@ -36,14 +34,15 @@ export async function GET(
       }
     }
   } else if (kind === "gm") {
-    // Secret GM assets: visible only to GM, or Santa portraits if final is revealed
+    // Secret GM assets: visible to GM, or Santa portraits if final is revealed
+    const gmSession = await getGmSession(mode);
     if (!gmSession) {
       const gameState = await db.getGameState(mode);
       if (!gameState.final_revealed || id === "karta-hemlig") {
         return new NextResponse("Not Found", { status: 404 });
       }
     }
-  } else if (kind !== "portrait" && kind !== "image") {
+  } else {
     return new NextResponse("Not Found", { status: 404 });
   }
 

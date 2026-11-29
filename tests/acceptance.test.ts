@@ -250,3 +250,29 @@ test("A02-A05 & V01-V13 & R01-R02: Full 13-role playthrough & security invariant
     /STALE_SESSION/
   );
 });
+
+test("A07: Public character portraits, clues, and manor map resolve reliably", () => {
+  // All 19 participants have working portraits
+  const roles = getRolesCatalogue(true);
+  for (const r of roles) {
+    for (const m of r.members) {
+      const portrait = resolveAssetPath("portrait", m.id);
+      assert.ok(portrait, `Portrait for member ${m.id} should resolve`);
+      assert.equal(portrait.contentType, "image/webp");
+    }
+  }
+
+  // Ture Julfrid GM portrait resolves
+  const gmPortrait = resolveAssetPath("portrait", "ture-julfrid");
+  assert.ok(gmPortrait, "Ture Julfrid portrait should resolve");
+
+  // Public manor map resolves
+  const map = resolveAssetPath("image", "karta");
+  assert.ok(map, "Manor map should resolve");
+  assert.equal(map.contentType, "image/png");
+
+  // Clues resolve
+  const clue01 = resolveAssetPath("clue", "L01");
+  assert.ok(clue01, "Clue L01 should resolve");
+  assert.equal(clue01.contentType, "image/png");
+});

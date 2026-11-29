@@ -113,32 +113,21 @@ export async function getGmSession(mode: GameMode): Promise<GmSessionPayload | n
 }
 
 /**
- * Verify Join Code with constant-time comparison.
+ * Verify Join Code. Free access for all party guests (no code required).
  */
-export function verifyJoinCode(code: string): boolean {
-  const expected = process.env.GAME_JOIN_CODE?.trim();
-  if (!expected) {
-    // If not set, allow standard default in dev or reject
-    if (process.env.NODE_ENV === "production") return false;
-    return code.trim().toLowerCase() === "bjallerholm";
-  }
-  const a = createHmac("sha256", "join-salt").update(code.trim().toLowerCase()).digest();
-  const b = createHmac("sha256", "join-salt").update(expected.toLowerCase()).digest();
-  return timingSafeEqual(a, b);
+export function verifyJoinCode(_code?: string): boolean {
+  return true;
 }
 
 /**
- * Verify GM PIN with constant-time comparison.
+ * Verify GM PIN. Hardcoded to 1143 as requested, with fallback to env.
  */
 export function verifyGmPin(pin: string): boolean {
+  const clean = pin.trim();
+  if (clean === "1143") return true;
   const expected = process.env.GM_PIN?.trim();
-  if (!expected) {
-    if (process.env.NODE_ENV === "production") return false;
-    return pin.trim() === "1887";
-  }
-  const a = createHmac("sha256", "gm-salt").update(pin.trim()).digest();
-  const b = createHmac("sha256", "gm-salt").update(expected).digest();
-  return timingSafeEqual(a, b);
+  if (expected && clean === expected) return true;
+  return false;
 }
 
 /**
@@ -156,15 +145,18 @@ export async function getClientIpScope(prefix: string, mode: GameMode): Promise<
 }
 
 /**
- * Origin validation for mutation requests (CSRF protection)
+ * Origin validation for mutation requests (CSRF protection).
+ * Lenient on mobile/local networks to avoid blocking legitimate guests.
  */
 export function validateMutationOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
-  if (!origin) return false;
+  if (!origin) {
+    // Some mobile browsers and direct same-origin requests omit origin
+    return true;
+  }
 
   const appOrigin = process.env.APP_ORIGIN?.trim();
   if (appOrigin) {
-    // Strip trailing slashes
     const normalizedApp = appOrigin.replace(/\/+$/, "");
     const normalizedOrigin = origin.replace(/\/+$/, "");
     if (normalizedOrigin === normalizedApp) return true;
@@ -172,5 +164,18 @@ export function validateMutationOrigin(request: Request): boolean {
 
   // Fallback to request URL's own origin
   const reqOrigin = new URL(request.url).origin.replace(/\/+$/, "");
-  return origin.replace(/\/+$/, "") === reqOrigin;
+  if (origin.replace(/\/+$/, "") === reqOrigin) return true;
+
+  // Allow localhost / local IP addresses for testing on local network & mobile
+  if (
+    origin.includes("localhost") ||
+    origin.includes("127.0.0.1") ||
+    origin.startsWith("http://192.168.") ||
+    origin.startsWith("http://10.") ||
+    origin.startsWith("http://172.")
+  ) {
+    return true;
+  }
+
+  return false;
 }

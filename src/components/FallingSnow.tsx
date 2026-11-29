@@ -2,45 +2,71 @@
 
 import { useEffect, useState } from "react";
 
+interface Particle {
+  id: number;
+  left: number;
+  size: number;
+  duration: number;
+  delay: number;
+  symbol?: string;
+}
+
 export default function FallingSnow() {
-  const [flakes, setFlakes] = useState<
-    { id: number; left: number; size: number; duration: number; delay: number }[]
-  >([]);
+  const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    // Respect user's motion preferences
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    const count = 28;
-    const items = Array.from({ length: count }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      size: Math.random() * 3 + 2,
-      duration: Math.random() * 7 + 6,
-      delay: Math.random() * 8,
-    }));
-    setFlakes(items);
+    const symbols = ["❄", "❅", "✦", "•", "•", "•"];
+    const count = 32;
+    const items: Particle[] = Array.from({ length: count }, (_, i) => {
+      const isSymbol = Math.random() > 0.45;
+      return {
+        id: i,
+        left: Math.random() * 100,
+        size: isSymbol ? Math.random() * 8 + 10 : Math.random() * 3 + 2,
+        duration: Math.random() * 8 + 7,
+        delay: Math.random() * 8,
+        symbol: isSymbol ? symbols[Math.floor(Math.random() * symbols.length)] : undefined,
+      };
+    });
+    setParticles(items);
   }, []);
 
-  if (flakes.length === 0) return null;
+  if (particles.length === 0) return null;
 
   return (
     <div className="snow-container" aria-hidden="true">
-      {flakes.map((f) => (
-        <span
-          key={f.id}
-          className="snow-flake"
-          style={{
-            left: `${f.left}%`,
-            width: `${f.size}px`,
-            height: `${f.size}px`,
-            animationDuration: `${f.duration}s`,
-            animationDelay: `${f.delay}s`,
-          }}
-        />
-      ))}
+      {particles.map((p) =>
+        p.symbol ? (
+          <span
+            key={p.id}
+            className="snow-star"
+            style={{
+              left: `${p.left}%`,
+              fontSize: `${p.size}px`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+            }}
+          >
+            {p.symbol}
+          </span>
+        ) : (
+          <span
+            key={p.id}
+            className="snow-flake"
+            style={{
+              left: `${p.left}%`,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+            }}
+          />
+        )
+      )}
     </div>
   );
 }

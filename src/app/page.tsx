@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
-import { lockedRole, getPlayerSession } from "@/lib/session.server";
+import { lockedRole } from "@/lib/session.server";
 import { getRolesCatalogue } from "@/lib/server-data/game-data";
 import { db } from "@/lib/db/client.server";
 import RoleChooser from "@/components/RoleChooser";
 import FallingSnow from "@/components/FallingSnow";
+import ChristmasBaubles from "@/components/ChristmasBaubles";
 import type { GameMode, RoleId, RoleCatalogueItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -23,25 +24,19 @@ export default async function HomePage({
     redirect(`/roll/${claimedRole}?mode=${mode}`);
   }
 
-  const session = await getPlayerSession(mode);
-  const isGated = Boolean(session);
-
-  let initialRoles: RoleCatalogueItem[] = [];
   let takenRoles: RoleId[] = [];
-
   try {
     const gameState = await db.getGameState(mode);
     const claims = await db.getRoleClaims(gameState.id);
     takenRoles = claims.map((c) => c.role_id);
-    // If gated, include public catalogue
-    if (isGated) {
-      initialRoles = getRolesCatalogue(false);
-    }
   } catch {}
+
+  const initialRoles: RoleCatalogueItem[] = getRolesCatalogue(false);
 
   return (
     <main>
       <FallingSnow />
+      <ChristmasBaubles />
 
       <header className="site-hero">
         <p className="eyebrow">
@@ -68,7 +63,6 @@ export default async function HomePage({
       <RoleChooser
         initialRoles={initialRoles}
         initialTakenRoles={takenRoles}
-        isGated={isGated}
         mode={mode}
       />
 

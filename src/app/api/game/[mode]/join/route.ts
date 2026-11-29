@@ -3,8 +3,6 @@ import { cookies } from "next/headers";
 import {
   generateSecureToken,
   signPayload,
-  verifyJoinCode,
-  getClientIpScope,
   getSessionCookieName,
   getSessionTtlSeconds,
   validateMutationOrigin,
@@ -27,28 +25,6 @@ export async function POST(
 
   if (!validateMutationOrigin(request)) {
     return noStoreJson({ error: "Ogiltigt ursprung." }, { status: 403 });
-  }
-
-  // Rate limit: 15 attempts / min per IP
-  const scope = await getClientIpScope("join", mode);
-  const allowed = await db.takeLoginAttempt(scope, 15, 60);
-  if (!allowed) {
-    return noStoreJson(
-      { error: "För många inloggningsförsök. Vänta en stund." },
-      { status: 429, headers: { "Retry-After": "60" } }
-    );
-  }
-
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return noStoreJson({ error: "Ogiltigt format." }, { status: 400 });
-  }
-
-  const { code } = (body || {}) as { code?: string };
-  if (!code || typeof code !== "string" || !verifyJoinCode(code)) {
-    return noStoreJson({ error: "Fel inträdeskod." }, { status: 401 });
   }
 
   const gameState = await db.getGameState(mode);

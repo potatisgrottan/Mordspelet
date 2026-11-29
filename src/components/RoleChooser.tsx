@@ -1,29 +1,23 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import Image from "next/image";
 import GmPinModal from "./GmPinModal";
+import ChristmasGarland from "./ChristmasGarland";
 import type { RoleCatalogueItem, RoleId } from "@/lib/types";
 
 interface Props {
   initialRoles: RoleCatalogueItem[];
   initialTakenRoles: RoleId[];
-  isGated: boolean;
   mode?: "live" | "test";
 }
 
 export default function RoleChooser({
   initialRoles,
   initialTakenRoles,
-  isGated,
   mode = "live",
 }: Props) {
   const [roles, setRoles] = useState<RoleCatalogueItem[]>(initialRoles);
   const [takenRoles, setTakenRoles] = useState<RoleId[]>(initialTakenRoles);
-  const [gated, setGated] = useState(isGated);
-  const [gateCode, setGateCode] = useState("");
-  const [gateError, setGateError] = useState("");
-  const [gateBusy, setGateBusy] = useState(false);
 
   const [selectedRole, setSelectedRole] = useState<RoleCatalogueItem | null>(null);
   const [claimBusy, setClaimBusy] = useState(false);
@@ -34,8 +28,6 @@ export default function RoleChooser({
 
   // Poll taken roles status every 4 seconds to keep taken state live
   useEffect(() => {
-    if (!gated) return;
-
     let mounted = true;
     const interval = setInterval(async () => {
       try {
@@ -53,7 +45,7 @@ export default function RoleChooser({
       mounted = false;
       clearInterval(interval);
     };
-  }, [gated, mode]);
+  }, [mode]);
 
   // Handle escape key on modal
   useEffect(() => {
@@ -68,38 +60,6 @@ export default function RoleChooser({
     dialogRef.current?.focus();
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedRole, claimBusy]);
-
-  async function handleUnlockGate(e: React.FormEvent) {
-    e.preventDefault();
-    if (!gateCode.trim() || gateBusy) return;
-
-    setGateBusy(true);
-    setGateError("");
-
-    try {
-      const res = await fetch(`/api/game/${mode}/join`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: gateCode.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Fel inträdeskod.");
-      }
-
-      // Fetch catalogue
-      const catRes = await fetch(`/api/game/${mode}/catalogue`, { cache: "no-store" });
-      if (catRes.ok) {
-        const catData = await catRes.json();
-        setRoles(catData);
-      }
-      setGated(true);
-    } catch (err: unknown) {
-      setGateError(err instanceof Error ? err.message : "Kunde inte låsa upp.");
-    } finally {
-      setGateBusy(false);
-    }
-  }
 
   async function handleClaimRole() {
     if (!selectedRole || claimBusy) return;
@@ -136,136 +96,104 @@ export default function RoleChooser({
 
   return (
     <>
-      {!gated ? (
-        <section className="gate-card" aria-label="Lås upp festen">
-          <p className="eyebrow">EN PRIVAT AFTON</p>
-          <span className="ornament" aria-hidden="true">✦ ❦ ✦</span>
-          <h2 style={{ fontSize: "1.4rem", margin: "8px 0 12px", color: "var(--gold-light)" }}>
-            Välkommen till Bjällerholm
-          </h2>
+      <section className="role-selection" aria-labelledby="choose-title">
+        <div className="section-intro">
+          <p className="eyebrow">VÄLJ DIN KARAKTÄR</p>
+          <h2 id="choose-title">Herrgårdens gäster och sällskap</h2>
           <p>
-            Slå in den gemensamma koden från värden för att se herrgårdens gäster och välja din karaktär.
+            Tryck på ditt rollkort. Familjer delar ett gemensamt kort på en mobil. Bekräfta först när du är säker – valet förseglas permanent till denna telefon.
           </p>
-          <form onSubmit={handleUnlockGate}>
-            <div className="gate-input-row">
-              <input
-                type="password"
-                className="gate-input"
-                placeholder="Kvällens festkod"
-                value={gateCode}
-                onChange={(e) => setGateCode(e.target.value)}
-                autoComplete="off"
-                disabled={gateBusy}
-              />
+        </div>
+
+        <div className="role-grid">
+          {roles.map((role) => {
+            const isTaken = takenRoles.includes(role.id);
+            return (
               <button
-                type="submit"
-                className="button-primary"
-                disabled={gateBusy || !gateCode.trim()}
+                key={role.id}
+                className="role-tile"
+                onClick={() => {
+                  setSelectedRole(role);
+                  setClaimError("");
+                }}
+                disabled={isTaken}
+                aria-label={`Välj ${role.name}${isTaken ? " (Redan upptagen)" : ""}`}
               >
-                {gateBusy ? "Öppnar…" : "Träd in"}
-              </button>
-            </div>
-            {gateError && (
-              <p role="alert" className="error-message" style={{ marginTop: "12px" }}>
-                {gateError}
-              </p>
-            )}
-          </form>
-        </section>
-      ) : (
-        <section className="role-selection" aria-labelledby="choose-title">
-          <div className="section-intro">
-            <p className="eyebrow">VÄLJ DIN KARAKTÄR</p>
-            <h2 id="choose-title">Herrgårdens gäster och sällskap</h2>
-            <p>
-              Tryck på ditt rollkort. Familjer delar ett gemensamt kort på en mobil. Bekräfta först när du är säker – valet förseglas permanent till denna telefon.
-            </p>
-          </div>
+                {/* Christmas Garland with glowing lights around each card */}
+                <ChristmasGarland />
 
-          <div className="role-grid">
-            {roles.map((role) => {
-              const isTaken = takenRoles.includes(role.id);
-              return (
-                <button
-                  key={role.id}
-                  className="role-tile"
-                  onClick={() => {
-                    setSelectedRole(role);
-                    setClaimError("");
-                  }}
-                  disabled={isTaken}
-                  aria-label={`Välj ${role.name}${isTaken ? " (Redan upptagen)" : ""}`}
-                >
-                  {isTaken && (
-                    <span className="role-tile-taken-badge" aria-hidden="true">
-                      Låst av gäst
-                    </span>
-                  )}
+                {isTaken && (
+                  <span className="role-tile-taken-badge" aria-hidden="true">
+                    Låst av gäst
+                  </span>
+                )}
 
-                  <div className="portrait-wrap">
-                    {role.members.length > 1 ? (
-                      <div className="portrait-wrap-multi">
-                        {role.members.map((member) => (
-                          <div key={member.id} className="portrait-slice">
-                            <img
-                              src={`/api/game/${mode}/assets/portrait/${member.id}`}
-                              alt={`Porträtt av ${member.name}`}
-                              loading="lazy"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <img
-                        src={`/api/game/${mode}/assets/portrait/${role.members[0]?.id}`}
-                        alt={`Porträtt av ${role.name}`}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-
-                  <div className="role-tile-bottom">
-                    <div>
-                      <h3>{role.name}</h3>
-                      <span>{role.title}</span>
+                <div className="portrait-wrap">
+                  {role.members.length > 1 ? (
+                    <div className="portrait-wrap-multi">
+                      {role.members.map((member) => (
+                        <div key={member.id} className="portrait-slice">
+                          <img
+                            src={`/api/game/${mode}/assets/portrait/${member.id}`}
+                            alt={`Porträtt av ${member.name}`}
+                            loading="lazy"
+                          />
+                        </div>
+                      ))}
                     </div>
-                    {role.family && (
-                      <div className="role-tile-candidate">
-                        {role.members.map((m) => m.name).join(" & ")}
-                      </div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+                  ) : (
+                    <img
+                      src={`/api/game/${mode}/assets/portrait/${role.members[0]?.id}`}
+                      alt={`Porträtt av ${role.name}`}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
 
-            {/* 14th card: Ture Julfrid (GM entry) */}
-            <button
-              className="role-tile gm-tile"
-              onClick={() => setGmModalOpen(true)}
-              aria-label="Ture Julfrid (Spelledare)"
-            >
-              <span className="gm-badge">Spelledare</span>
-              <div className="portrait-wrap">
-                <img
-                  src={`/api/game/${mode}/assets/portrait/ture-julfrid`}
-                  alt="Porträtt av Ture Julfrid"
-                  loading="lazy"
-                />
-              </div>
-              <div className="role-tile-bottom">
-                <div>
-                  <h3>Ture Julfrid</h3>
-                  <span>Godsets värd & spelledare</span>
+                <div className="role-tile-bottom">
+                  <div>
+                    <h3>{role.name}</h3>
+                    <span>{role.title}</span>
+                  </div>
+                  {role.family && (
+                    <div className="role-tile-candidate">
+                      {role.members.map((m) => m.name).join(" & ")}
+                    </div>
+                  )}
                 </div>
-                <div className="role-tile-candidate" style={{ color: "var(--gold)" }}>
-                  Kräver PIN-kod ›
-                </div>
+              </button>
+            );
+          })}
+
+          {/* 14th card: Ture Julfrid (GM entry) */}
+          <button
+            className="role-tile gm-tile"
+            onClick={() => setGmModalOpen(true)}
+            aria-label="Ture Julfrid (Spelledare)"
+          >
+            {/* Christmas Garland with glowing lights around GM card */}
+            <ChristmasGarland />
+
+            <span className="gm-badge">Spelledare</span>
+            <div className="portrait-wrap">
+              <img
+                src={`/api/game/${mode}/assets/portrait/ture-julfrid`}
+                alt="Porträtt av Ture Julfrid"
+                loading="lazy"
+              />
+            </div>
+            <div className="role-tile-bottom">
+              <div>
+                <h3>Ture Julfrid</h3>
+                <span>Godsets värd & spelledare</span>
               </div>
-            </button>
-          </div>
-        </section>
-      )}
+              <div className="role-tile-candidate" style={{ color: "var(--gold)" }}>
+                PIN: 1143 ›
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
 
       {/* Role Confirmation Dialog */}
       {selectedRole && (

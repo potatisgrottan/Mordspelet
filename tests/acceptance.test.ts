@@ -81,13 +81,11 @@ test("F03: Scoring logic matches facit rules exactly", () => {
 });
 
 test("A01 & A06: Session signature, Gate code, GM PIN validation", () => {
-  // Join code verification
-  assert.equal(verifyJoinCode("bjallerholm"), true);
-  assert.equal(verifyJoinCode("BJALLERHOLM"), true);
-  assert.equal(verifyJoinCode("wrong"), false);
+  // Join code verification - open access per user request
+  assert.equal(verifyJoinCode("any-code"), true);
 
-  // GM PIN verification
-  assert.equal(verifyGmPin("1887"), true);
+  // GM PIN verification - static fixed code 1143 always accepted
+  assert.equal(verifyGmPin("1143"), true);
   assert.equal(verifyGmPin("0000"), false);
 
   // HMAC signature tampering protection

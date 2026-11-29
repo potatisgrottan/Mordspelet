@@ -61,11 +61,24 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   opacity: 0.6;
   animation: fall linear infinite;
 }
+.snow-star {
+  position: absolute;
+  top: -15px;
+  color: rgba(240, 224, 189, 0.75);
+  text-shadow: 0 0 8px rgba(197, 160, 89, 0.6);
+  animation: fall-star linear infinite;
+}
 @keyframes fall {
   0% { transform: translateY(0) translateX(0); opacity: 0; }
   10% { opacity: 0.7; }
   90% { opacity: 0.7; }
   100% { transform: translateY(105vh) translateX(25px); opacity: 0; }
+}
+@keyframes fall-star {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.85; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
 }
 
 /* Hero Section */
@@ -622,6 +635,207 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   border: 1px solid var(--gold);
   border-radius: 3px;
   flex-shrink: 0;
+}
+
+/* Christmas Garland around Role Cards */
+.christmas-garland {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.garland-strand-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 12px;
+  background: linear-gradient(180deg, rgba(14, 30, 20, 0.45), transparent);
+}
+
+.light-bulb {
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.light-bulb::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  width: 3px;
+  height: 2px;
+  background: #3a4a3e;
+  border-radius: 1px;
+}
+
+.light-gold {
+  background: #ffd700;
+  box-shadow: 0 0 6px #ffd700, 0 0 12px rgba(255, 215, 0, 0.7);
+}
+
+.light-red {
+  background: #ff3344;
+  box-shadow: 0 0 6px #ff3344, 0 0 12px rgba(255, 51, 68, 0.7);
+}
+
+.light-green {
+  background: #33dd66;
+  box-shadow: 0 0 6px #33dd66, 0 0 12px rgba(51, 221, 102, 0.7);
+}
+
+.light-amber {
+  background: #ffaa00;
+  box-shadow: 0 0 6px #ffaa00, 0 0 12px rgba(255, 170, 0, 0.7);
+}
+
+.bulb-1, .bulb-4 {
+  animation: twinkle-1 2.2s infinite ease-in-out;
+}
+
+.bulb-2, .bulb-5 {
+  animation: twinkle-2 1.8s infinite ease-in-out 0.4s;
+}
+
+.bulb-3, .bulb-6 {
+  animation: twinkle-3 2.5s infinite ease-in-out 0.8s;
+}
+
+@keyframes twinkle-1 {
+  0%, 100% { opacity: 0.95; filter: brightness(1.2); }
+  50% { opacity: 0.35; filter: brightness(0.7); }
+}
+
+@keyframes twinkle-2 {
+  0%, 100% { opacity: 0.35; filter: brightness(0.7); }
+  50% { opacity: 1; filter: brightness(1.3); }
+}
+
+@keyframes twinkle-3 {
+  0%, 100% { opacity: 0.85; filter: brightness(1.1); }
+  40% { opacity: 0.25; filter: brightness(0.6); }
+  75% { opacity: 1; filter: brightness(1.25); }
+}
+
+.holly-corner {
+  position: absolute;
+  font-size: 13px;
+  opacity: 0.8;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
+.holly-tl {
+  top: 3px;
+  left: 3px;
+  transform: rotate(-30deg);
+}
+
+.holly-tr {
+  top: 3px;
+  right: 3px;
+  transform: rotate(30deg) scaleX(-1);
+}
+
+.holly-bl {
+  bottom: 3px;
+  left: 3px;
+  transform: rotate(-120deg);
+}
+
+.holly-br {
+  bottom: 3px;
+  right: 3px;
+  transform: rotate(120deg) scaleX(-1);
+}
+
+/* Swaying Christmas Baubles at Manor Roof */
+.baubles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6%;
+  overflow: hidden;
+}
+
+.bauble-hanger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+.bauble-1 { animation: bauble-sway 4.5s ease-in-out infinite alternate; }
+.bauble-2 { animation: bauble-sway 5.2s ease-in-out infinite alternate -1.2s; }
+.bauble-3 { animation: bauble-sway 4.8s ease-in-out infinite alternate -2.5s; }
+.bauble-4 { animation: bauble-sway 5.6s ease-in-out infinite alternate -0.8s; }
+
+.bauble-string {
+  width: 1px;
+  background: linear-gradient(180deg, rgba(197, 160, 89, 0.2), rgba(197, 160, 89, 0.8));
+}
+
+.bauble-cap {
+  width: 7px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.bauble-ball {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset -2px -2px 6px rgba(0, 0, 0, 0.5), inset 2px 2px 6px rgba(255, 255, 255, 0.4);
+}
+
+.bauble-gold {
+  background: radial-gradient(circle at 35% 35%, #fff3b0, #c5a059 60%, #856126);
+}
+
+.bauble-wine {
+  background: radial-gradient(circle at 35% 35%, #d96b7e, #681f2c 60%, #2f0810);
+}
+
+.bauble-green {
+  background: radial-gradient(circle at 35% 35%, #7ee6a2, #1b5e34 60%, #0d2e1a);
+}
+
+.bauble-ruby {
+  background: radial-gradient(circle at 35% 35%, #ffd4a3, #b8621b 60%, #572905);
+}
+
+.bauble-sparkle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes bauble-sway {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
 }
 
 /* Responsive adjustments */

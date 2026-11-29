@@ -152,12 +152,18 @@ export default function RoleChooser({
 
                 <div className="role-tile-bottom">
                   <div>
+                    {role.family && (
+                      <span className="family-badge">Familj</span>
+                    )}
                     <h3>{role.name}</h3>
-                    <span>{role.title}</span>
+                    <span>
+                      {role.title}
+                      {!role.family && role.members[0]?.realName ? ` (${role.members[0].realName})` : ""}
+                    </span>
                   </div>
                   {role.family && (
                     <div className="role-tile-candidate">
-                      {role.members.map((m) => m.name).join(" & ")}
+                      {role.members.map((m) => `${m.name} (${m.realName})`).join(" & ")}
                     </div>
                   )}
                 </div>
@@ -220,8 +226,8 @@ export default function RoleChooser({
             </h2>
             <p>
               {selectedRole.family
-                ? `Detta rollkort delas av hela familjen (${selectedRole.members.map((m) => m.name).join(", ")}).`
-                : selectedRole.title}
+                ? `Detta rollkort delas av hela familjen (${selectedRole.members.map((m) => `${m.name} (${m.realName})`).join(", ")}).`
+                : `${selectedRole.title}${selectedRole.members[0]?.realName ? ` (${selectedRole.members[0].realName})` : ""}`}
             </p>
             <p style={{ fontStyle: "italic", color: "var(--gold-light)", margin: "14px 0" }}>
               När du trycker på knappen låses denna webbläsare till din roll. Du kan inte gå tillbaka för att välja någon annan. Endast spelledaren kan återställa ett rollval.

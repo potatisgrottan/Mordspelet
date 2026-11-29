@@ -20,8 +20,8 @@ export async function GET(
   // Permission rules
   if (kind === "portrait") {
     // Character portraits are public for character selection, gallery, and voting
-  } else if (kind === "image" && id === "karta") {
-    // Manor map is public for the guests
+  } else if (kind === "image" && (id === "karta" || id === "herrgard" || id === "salong" || id === "inbjudan")) {
+    // Manor map and public atmosphere imagery are accessible to guests
   } else if (kind === "image" && id === "fyndbild") {
     // Fyndbild is only visible if L01 is revealed or user is GM
     const gmSession = await getGmSession(mode);

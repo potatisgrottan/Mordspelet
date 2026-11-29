@@ -83,10 +83,69 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 
 /* Hero Section */
 .site-hero {
-  padding: 48px 20px 24px;
+  position: relative;
+  padding: 52px 20px 28px;
   text-align: center;
-  max-width: 840px;
+  max-width: 900px;
   margin: 0 auto;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero-manor-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero-manor-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  opacity: 0.35;
+  filter: contrast(1.1) brightness(0.8) saturate(1.1);
+  transform: scale(1.03);
+}
+
+.hero-manor-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(104, 31, 44, 0.3), transparent 60%),
+    radial-gradient(ellipse at 50% 85%, rgba(20, 42, 32, 0.6), transparent 70%),
+    linear-gradient(180deg,
+      rgba(24, 27, 25, 0.85) 0%,
+      rgba(20, 30, 24, 0.4) 35%,
+      rgba(35, 18, 24, 0.5) 70%,
+      #181b19 100%);
+  box-shadow: inset 0 0 60px 20px rgba(18, 20, 18, 0.9);
+}
+
+.hero-window-glow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(255, 215, 0, 0.14) 0%, rgba(255, 170, 0, 0.07) 45%, transparent 70%);
+  border-radius: 50%;
+  animation: window-pulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes window-pulse {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+}
+
+.hero-content {
   position: relative;
   z-index: 2;
 }
@@ -102,17 +161,48 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 .ornament { margin: 0 10px; color: var(--gold-light); }
 .crest {
   display: flex;
-  width: 80px;
-  height: 80px;
+  width: 96px;
+  height: 96px;
   align-items: center;
   justify-content: center;
   margin: 16px auto 18px;
   border: 1px solid var(--line);
   border-radius: 100px;
   color: var(--gold);
-  font-size: 2.6rem;
   background: radial-gradient(circle, rgba(104, 31, 44, 0.4), transparent 70%);
   box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.05), inset 0 0 25px rgba(197, 160, 89, 0.12);
+  position: relative;
+}
+
+.christmas-tree-svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+.tree-candle-1 {
+  animation: candle-flicker-1 1.6s infinite ease-in-out;
+}
+.tree-candle-2 {
+  animation: candle-flicker-2 2.1s infinite ease-in-out 0.4s;
+}
+.tree-candle-3 {
+  animation: candle-flicker-3 1.9s infinite ease-in-out 0.8s;
+}
+
+@keyframes candle-flicker-1 {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes candle-flicker-2 {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes candle-flicker-3 {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  35% { opacity: 0.3; transform: scale(0.75); }
+  70% { opacity: 1; transform: scale(1.2); }
 }
 .site-hero h1 {
   margin: 0;
@@ -261,6 +351,20 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   filter: grayscale(0.5);
   cursor: not-allowed;
 }
+.family-badge {
+  display: inline-block;
+  background: rgba(104, 31, 44, 0.85);
+  color: #edd8a6;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  font: 700 0.62rem Arial, Helvetica, sans-serif;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  width: fit-content;
+}
+
 .role-tile-taken-badge {
   position: absolute;
   top: 14px;
@@ -591,6 +695,84 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   color: var(--parchment);
   user-select: text;
   white-space: pre-line;
+}
+
+/* Map Toolbar & Fullscreen Lightbox */
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.map-tool-btn {
+  padding: 4px 10px;
+  min-height: 34px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.map-tool-btn-fs {
+  padding: 4px 12px;
+  min-height: 34px;
+  font-size: 0.82rem;
+}
+.map-zoom-label {
+  font-size: 0.8rem;
+  color: var(--dim);
+  font-family: Arial, sans-serif;
+  min-width: 44px;
+  text-align: center;
+}
+.map-fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 12, 10, 0.96);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(8px);
+}
+.map-fs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(20, 27, 22, 0.95);
+}
+.map-fs-body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clue Toast Notification */
+.clue-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: linear-gradient(135deg, #2a4c36, #162b1e);
+  color: #fff4d1;
+  border: 1px solid var(--gold-light);
+  border-radius: 8px;
+  padding: 10px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 16px rgba(197, 160, 89, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  animation: toast-slide 0.35s ease-out;
+  max-width: 90%;
+  text-align: center;
+}
+
+@keyframes toast-slide {
+  from { opacity: 0; transform: translate(-50%, -15px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
 
 /* Voting Candidate Cards */

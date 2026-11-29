@@ -5,6 +5,7 @@ import { db } from "@/lib/db/client.server";
 import RoleChooser from "@/components/RoleChooser";
 import FallingSnow from "@/components/FallingSnow";
 import ChristmasBaubles from "@/components/ChristmasBaubles";
+import ChristmasTree from "@/components/ChristmasTree";
 import type { GameMode, RoleId, RoleCatalogueItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -39,25 +40,38 @@ export default async function HomePage({
       <ChristmasBaubles />
 
       <header className="site-hero">
-        <p className="eyebrow">
-          BJÄLLERHOLMS HERRGÅRD <span className="ornament">✦</span> 24 DECEMBER 1887
-        </p>
-        <div className="crest" aria-hidden="true">
-          ♜
+        {/* Layered atmospheric manor background with winter vignette */}
+        <div className="hero-manor-backdrop" aria-hidden="true">
+          <img
+            src={`/api/game/${mode}/assets/image/herrgard`}
+            alt=""
+            className="hero-manor-image"
+          />
+          <div className="hero-manor-overlay" />
+          <div className="hero-window-glow" />
         </div>
-        <h1>
-          Mordet på tomten
-          <em>– En stygg jul –</em>
-        </h1>
-        <div className="hero-divider" aria-hidden="true">
-          <span>❦</span>
+
+        <div className="hero-content">
+          <p className="eyebrow">
+            BJÄLLERHOLMS HERRGÅRD <span className="ornament">✦</span> 24 DECEMBER 1887
+          </p>
+          <div className="crest" aria-hidden="true">
+            <ChristmasTree />
+          </div>
+          <h1>
+            Mordet på tomten
+            <em>– En stygg jul –</em>
+          </h1>
+          <div className="hero-divider" aria-hidden="true">
+            <span>❦</span>
+          </div>
+          <p className="hero-intro">
+            Snön yr utanför fönstren. Brasorna sprakar och juldofterna sprider sig.
+            <br />
+            Men i den stora julsläden på gårdsplanen har ett fruktansvärt brott begåtts.
+          </p>
+          <p className="hero-cta">Vem är du i afton?</p>
         </div>
-        <p className="hero-intro">
-          Snön yr utanför fönstren. Brasorna sprakar och juldofterna sprider sig.
-          <br />
-          Men i den stora julsläden på gårdsplanen har ett fruktansvärt brott begåtts.
-        </p>
-        <p className="hero-cta">Vem är du i afton?</p>
       </header>
 
       <RoleChooser

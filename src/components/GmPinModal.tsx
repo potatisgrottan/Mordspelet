@@ -53,7 +53,7 @@ export default function GmPinModal({ isOpen, onClose, mode = "live" }: Props) {
         aria-labelledby="gm-title"
       >
         <p className="eyebrow">SPELLEDARE & VÄRD</p>
-        <span className="ornament" aria-hidden="true">✦ ♜ ✦</span>
+        <span className="ornament" aria-hidden="true">✦ 🎄 ✦</span>
         <h2 id="gm-title">Ture Julfrids kontrollpanel</h2>
         <p>
           Endast för kvällens spelledare. Ange din fyrsiffriga spelledarkod för att öppna kontrollpanelen ({mode.toUpperCase()}-läge).

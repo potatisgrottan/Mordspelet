@@ -48,6 +48,12 @@ export default function PlayerApp({
   // Clue zoom modal
   const [selectedClue, setSelectedClue] = useState<ClueWithDetails | null>(null);
   const [readClues, setReadClues] = useState<Set<string>>(new Set());
+  const [newClueToast, setNewClueToast] = useState(false);
+  const prevCluesCount = useRef(0);
+
+  // Map zoom and fullscreen lightbox
+  const [mapZoom, setMapZoom] = useState(1);
+  const [mapFullscreen, setMapFullscreen] = useState(false);
 
   // Voting state
   const [votingCandidates, setVotingCandidates] = useState<
@@ -114,6 +120,14 @@ export default function PlayerApp({
 
         if (cluesRes.ok && mounted) {
           const cluesData: ClueWithDetails[] = await cluesRes.json();
+          // Detect new clues revealed by GM
+          if (prevCluesCount.current > 0 && cluesData.length > prevCluesCount.current) {
+            setNewClueToast(true);
+            setTimeout(() => {
+              if (mounted) setNewClueToast(false);
+            }, 6000);
+          }
+          prevCluesCount.current = cluesData.length;
           setClues(cluesData);
 
           // If selected clue was hidden by GM, close modal
@@ -262,6 +276,21 @@ export default function PlayerApp({
           </button>
         </div>
       </header>
+
+      {/* New Clue Notification Toast */}
+      {newClueToast && (
+        <div
+          role="status"
+          className="clue-toast"
+          onClick={() => {
+            setActiveTab("ledtradar");
+            setNewClueToast(false);
+          }}
+        >
+          <span aria-hidden="true">✨</span>
+          <span>En ny ledtråd har avslöjats på herrgården! Klicka här för att granska den.</span>
+        </div>
+      )}
 
       {/* Main Content Body */}
       <main style={{ maxWidth: "800px", margin: "0 auto", padding: "16px" }}>
@@ -451,28 +480,145 @@ export default function PlayerApp({
         {/* TAB 3: KARTA */}
         {activeTab === "karta" && (
           <section aria-label="Karta">
-            <h2 style={{ fontSize: "1.3rem", color: "var(--gold-light)", margin: "8px 0 12px" }}>
-              Bjällerholms herrgård
-            </h2>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "8px", margin: "8px 0 12px" }}>
+              <h2 style={{ fontSize: "1.3rem", color: "var(--gold-light)", margin: 0 }}>
+                Bjällerholms herrgård
+              </h2>
+              <div className="map-toolbar">
+                <button
+                  type="button"
+                  className="button-quiet map-tool-btn"
+                  onClick={() => setMapZoom((z) => Math.max(1, +(z - 0.25).toFixed(2)))}
+                  disabled={mapZoom <= 1}
+                  aria-label="Zooma ut"
+                >
+                  −
+                </button>
+                <span className="map-zoom-label">{Math.round(mapZoom * 100)}%</span>
+                <button
+                  type="button"
+                  className="button-quiet map-tool-btn"
+                  onClick={() => setMapZoom((z) => Math.min(2.5, +(z + 0.25).toFixed(2)))}
+                  disabled={mapZoom >= 2.5}
+                  aria-label="Zooma in"
+                >
+                  +
+                </button>
+                {mapZoom !== 1 && (
+                  <button
+                    type="button"
+                    className="button-quiet map-tool-btn"
+                    onClick={() => setMapZoom(1)}
+                    aria-label="Återställ zoom"
+                  >
+                    ↺ 100%
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="button-primary map-tool-btn-fs"
+                  onClick={() => setMapFullscreen(true)}
+                >
+                  ⛶ Helskärm
+                </button>
+              </div>
+            </div>
+
             <p style={{ fontSize: "0.88rem", color: "var(--dim)", margin: "0 0 16px" }}>
               Översiktskarta över godset och gårdsplanen. Orientera dig mellan salongen, matsalen och den dekorativa julsläden.
             </p>
 
             <div
+              className="map-frame"
               style={{
                 border: "2px solid var(--gold)",
                 borderRadius: "6px",
-                overflow: "hidden",
+                overflow: "auto",
                 background: "#0e1310",
                 boxShadow: "0 8px 24px rgba(0,0,0,0.7)",
+                maxHeight: "70vh",
+                position: "relative",
               }}
             >
-              <img
-                src={`/api/game/${mode}/assets/image/karta`}
-                alt="Spelarkarta över Bjällerholms herrgård"
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
+              <div
+                style={{
+                  width: `${mapZoom * 100}%`,
+                  transition: "width 0.2s ease-out",
+                  margin: "0 auto",
+                  cursor: mapZoom > 1 ? "grab" : "zoom-in",
+                }}
+                onClick={() => {
+                  if (mapZoom === 1) setMapZoom(1.5);
+                }}
+              >
+                <img
+                  src={`/api/game/${mode}/assets/image/karta`}
+                  alt="Spelarkarta över Bjällerholms herrgård"
+                  style={{ width: "100%", height: "auto", display: "block" }}
+                />
+              </div>
             </div>
+
+            {/* Fullscreen Map Lightbox Modal */}
+            {mapFullscreen && (
+              <div
+                className="map-fullscreen-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Karta i helskärm"
+              >
+                <div className="map-fs-header">
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <span style={{ color: "var(--gold-light)", fontWeight: "bold" }}>
+                      Bjällerholms herrgård · Karta
+                    </span>
+                    <span className="map-zoom-label">{Math.round(mapZoom * 100)}%</span>
+                  </div>
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <button
+                      type="button"
+                      className="button-quiet map-tool-btn"
+                      onClick={() => setMapZoom((z) => Math.max(1, +(z - 0.25).toFixed(2)))}
+                      disabled={mapZoom <= 1}
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      className="button-quiet map-tool-btn"
+                      onClick={() => setMapZoom((z) => Math.min(3, +(z + 0.25).toFixed(2)))}
+                      disabled={mapZoom >= 3}
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      className="button-primary"
+                      style={{ padding: "6px 14px", minHeight: "36px" }}
+                      onClick={() => setMapFullscreen(false)}
+                    >
+                      Stäng ✕
+                    </button>
+                  </div>
+                </div>
+                <div className="map-fs-body">
+                  <div
+                    style={{
+                      width: `${mapZoom * 100}%`,
+                      maxWidth: mapZoom === 1 ? "1200px" : "none",
+                      margin: "auto",
+                      transition: "width 0.2s ease-out",
+                    }}
+                  >
+                    <img
+                      src={`/api/game/${mode}/assets/image/karta`}
+                      alt="Spelarkarta över Bjällerholms herrgård (helskärm)"
+                      style={{ width: "100%", height: "auto", display: "block", border: "1px solid var(--gold)" }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -518,7 +664,7 @@ export default function PlayerApp({
                     />
                     <div>
                       <h4 style={{ margin: "0 0 2px", color: "var(--gold-light)", fontSize: "0.98rem" }}>
-                        {m.name}
+                        {m.name} {m.realName ? `(${m.realName})` : ""}
                       </h4>
                       <p style={{ margin: "0 0 4px", fontSize: "0.75rem", color: "var(--dim)" }}>
                         {m.title}

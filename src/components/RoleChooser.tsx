@@ -156,16 +156,17 @@ export default function RoleChooser({
                       <span className="family-badge">Familj</span>
                     )}
                     <h3>{role.name}</h3>
-                    <span>
-                      {role.title}
-                      {!role.family && role.members[0]?.realName ? ` (${role.members[0].realName})` : ""}
-                    </span>
+                    <span>{role.title}</span>
                   </div>
-                  {role.family && (
-                    <div className="role-tile-candidate">
-                      {role.members.map((m) => `${m.name} (${m.realName})`).join(" & ")}
-                    </div>
-                  )}
+                  <div className="role-tile-candidate">
+                    {role.family
+                      ? role.members
+                          .map((m) => (m.realName ? `${m.name} (${m.realName})` : m.name))
+                          .join(" & ")
+                      : role.members[0]?.realName
+                      ? `${role.name} (${role.members[0].realName})`
+                      : role.name}
+                  </div>
                 </div>
               </button>
             );

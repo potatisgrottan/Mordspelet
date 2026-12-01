@@ -66,6 +66,27 @@ export async function GET(
     } catch {}
   }
 
+  // Latest closed round tally for GM review
+  const closedRounds = rounds.filter((r) => r.closed_at !== null);
+  const latestClosed = closedRounds[closedRounds.length - 1];
+  let latestClosedTally = null;
+  if (latestClosed) {
+    try {
+      const tally = await db.tally(auth.gameId, latestClosed.id);
+      latestClosedTally = {
+        ...tally,
+        counts: tally.counts.map((c) => {
+          const cand = allCandidates.find((cd) => cd.id === c.candidateId);
+          return {
+            ...c,
+            name: cand?.name || c.candidateId,
+            realName: cand?.realName || "",
+          };
+        }),
+      };
+    } catch {}
+  }
+
   return noStoreJson({
     gameState: {
       id: gameState.id,
@@ -83,5 +104,6 @@ export async function GET(
     clues: cluesWithStatus,
     rounds,
     openRoundTally,
+    latestClosedTally,
   });
 }

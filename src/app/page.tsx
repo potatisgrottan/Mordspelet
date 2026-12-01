@@ -32,7 +32,7 @@ export default async function HomePage({
     takenRoles = claims.map((c) => c.role_id);
   } catch {}
 
-  const initialRoles: RoleCatalogueItem[] = getRolesCatalogue(false);
+  const initialRoles: RoleCatalogueItem[] = getRolesCatalogue(true);
 
   return (
     <main>

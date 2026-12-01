@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getPlayerSession, getGmSession, hashToken } from "@/lib/session.server";
 import { db, isAllowedGameMode } from "@/lib/db/client.server";
 import { noStoreJson } from "@/lib/api-guards.server";
+import { getCandidates } from "@/lib/server-data/game-data";
 import type { GameMode, GameStateDTO, RoleId, ClueId } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -68,7 +69,20 @@ export async function GET(
   if (gameState.published_round_id) {
     try {
       const tally = await db.tally(gameState.id, gameState.published_round_id);
-      publishedResults = tally;
+      const candidates = getCandidates();
+      publishedResults = {
+        ...tally,
+        counts: tally.counts.map((c) => {
+          const cand = candidates.find((cd) => cd.id === c.candidateId);
+          return {
+            ...c,
+            name: cand?.name || c.candidateId,
+            realName: cand?.realName || "",
+            title: cand?.title || "",
+            portrait: cand?.portrait || "",
+          };
+        }),
+      };
     } catch {
       publishedResults = null;
     }

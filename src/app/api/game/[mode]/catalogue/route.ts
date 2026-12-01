@@ -17,17 +17,8 @@ export async function GET(
   }
   const mode = modeParam as GameMode;
 
-  const playerSession = await getPlayerSession(mode);
-  const gmSession = await getGmSession(mode);
-
-  if (!playerSession && !gmSession) {
-    return noStoreJson({ error: "Session saknas." }, { status: 401 });
-  }
-
-  // After gate code entry, return roles catalogue (without realNames before role is claimed or voting)
-  const isGated = Boolean(playerSession || gmSession);
-  const includeRealNames = Boolean(gmSession || playerSession?.roleId);
-  const catalogue = getRolesCatalogue(includeRealNames);
+  // Public role catalogue including player real names
+  const catalogue = getRolesCatalogue(true);
 
   return noStoreJson(catalogue);
 }

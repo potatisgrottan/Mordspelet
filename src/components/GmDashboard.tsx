@@ -441,7 +441,9 @@ export default function GmDashboard({ mode = "live" }: Props) {
                         justifyContent: "space-between",
                       }}
                     >
-                      <span>{c.name || c.candidateId}</span>
+                      <span>
+                        {c.name || c.candidateId} {c.realName ? `(${c.realName})` : ""}
+                      </span>
                       <strong style={{ color: "var(--gold-light)" }}>{c.count} p</strong>
                     </div>
                   ))}
@@ -479,8 +481,39 @@ export default function GmDashboard({ mode = "live" }: Props) {
             {latestClosedRound && !openRoundTally && (
               <div style={{ marginTop: "20px", borderTop: "1px solid var(--line)", paddingTop: "14px" }}>
                 <h4 style={{ color: "var(--gold-light)", margin: "0 0 8px" }}>
-                  Resultathantering för senaste stängda omgång
+                  Resultathantering för omgång {latestClosedRound.round_no}
                 </h4>
+
+                {data.latestClosedTally && (
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+                      gap: "8px",
+                      margin: "10px 0 16px",
+                    }}
+                  >
+                    {data.latestClosedTally.counts.map((c: any) => (
+                      <div
+                        key={c.candidateId}
+                        style={{
+                          background: "#181d19",
+                          border: "1px solid var(--line)",
+                          borderRadius: "4px",
+                          padding: "8px 12px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <span>
+                          {c.name || c.candidateId} {c.realName ? `(${c.realName})` : ""}
+                        </span>
+                        <strong style={{ color: "var(--gold-light)" }}>{c.count} p</strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <button
                   type="button"
                   className={gameState.publishedRoundId === latestClosedRound.id ? "button-primary" : "button-quiet"}
@@ -514,7 +547,18 @@ export default function GmDashboard({ mode = "live" }: Props) {
                   }}
                 >
                   <p style={{ margin: "0 0 6px", color: "var(--gold-light)", fontWeight: "bold" }}>
-                    Låst anklagelse: {gameState.finalAccusation.join(", ")}
+                    Låst anklagelse:{" "}
+                    {gameState.finalAccusation
+                      .map((id: string) => {
+                        const r = roles.find((role: any) => role.id === id);
+                        if (!r) return id;
+                        const realNames = r.members
+                          ?.map((m: any) => m.realName)
+                          .filter(Boolean)
+                          .join(", ");
+                        return realNames ? `${r.name} (${realNames})` : r.name;
+                      })
+                      .join(" & ")}
                   </p>
                   {!gameState.finalRevealed && (
                     <button

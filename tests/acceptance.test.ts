@@ -275,4 +275,15 @@ test("A07: Public character portraits, clues, and manor map resolve reliably", (
   const clue01 = resolveAssetPath("clue", "L01");
   assert.ok(clue01, "Clue L01 should resolve");
   assert.equal(clue01.contentType, "image/png");
+
+  // Role ID portrait alias resolves
+  const role01Portrait = resolveAssetPath("portrait", "role-01");
+  assert.ok(role01Portrait, "role-01 portrait should resolve");
+
+  // Every role member has non-empty realName populated
+  for (const r of roles) {
+    for (const m of r.members) {
+      assert.ok(m.realName && m.realName.length > 0, `Member ${m.name} should have realName`);
+    }
+  }
 });

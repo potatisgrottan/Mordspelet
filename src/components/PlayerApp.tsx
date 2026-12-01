@@ -842,7 +842,7 @@ export default function PlayerApp({
                   {gameState.publishedResults.submitted} av {gameState.publishedResults.eligible} röstberättigade lämnade in sina röstsedlar.
                 </p>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   {gameState.publishedResults.counts.map((c, i) => (
                     <div
                       key={c.candidateId}
@@ -850,16 +850,38 @@ export default function PlayerApp({
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
-                        background: i < 2 ? "rgba(104, 31, 44, 0.4)" : "rgba(20, 26, 22, 0.7)",
-                        border: "1px solid var(--line)",
-                        padding: "12px 16px",
-                        borderRadius: "5px",
+                        background: i < 2 ? "rgba(104, 31, 44, 0.45)" : "rgba(20, 26, 22, 0.7)",
+                        border: i < 2 ? "1px solid var(--gold)" : "1px solid var(--line)",
+                        padding: "10px 14px",
+                        borderRadius: "6px",
+                        gap: "12px",
                       }}
                     >
-                      <span style={{ fontWeight: i < 2 ? "bold" : "normal", color: "var(--gold-light)" }}>
-                        {c.candidateId}
-                      </span>
-                      <span style={{ fontSize: "1.1rem", fontWeight: "bold", color: "var(--parchment)" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <img
+                          src={`/api/game/${mode}/assets/portrait/${c.candidateId}`}
+                          alt=""
+                          style={{
+                            width: "46px",
+                            height: "58px",
+                            objectFit: "cover",
+                            borderRadius: "3px",
+                            border: "1px solid var(--gold)",
+                            flexShrink: 0,
+                          }}
+                        />
+                        <div>
+                          <div style={{ fontWeight: i < 2 ? "bold" : "normal", color: "var(--gold-light)", fontSize: "1rem" }}>
+                            {c.name || c.candidateId} {c.realName ? `(${c.realName})` : ""}
+                          </div>
+                          {c.title && (
+                            <div style={{ fontSize: "0.76rem", color: "var(--dim)" }}>
+                              {c.title}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <span style={{ fontSize: "1.1rem", fontWeight: "bold", color: "var(--parchment)", whiteSpace: "nowrap" }}>
                         {c.count} {c.count === 1 ? "röst" : "röster"}
                       </span>
                     </div>

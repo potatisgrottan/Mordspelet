@@ -59,14 +59,14 @@ export function isValidClueId(id: string): id is ClueId {
 
 /**
  * Public catalogue of roles.
- * realNames are only included if includeRealNames is true (gated / in voting).
+ * realNames are always included so guests see players' real names in parentheses.
  */
-export function getRolesCatalogue(includeRealNames = false): RoleCatalogueItem[] {
+export function getRolesCatalogue(includeRealNames = true): RoleCatalogueItem[] {
   return rolesCatalogue.map((role) => ({
     ...role,
     members: role.members.map((m) => ({
       ...m,
-      realName: includeRealNames ? m.realName : "",
+      realName: includeRealNames ? m.realName : m.realName || "",
     })),
   }));
 }
@@ -129,8 +129,14 @@ export function resolveAssetPath(kind: string, id: string): { filePath: string; 
   const root = path.resolve(process.cwd(), "spelunderlag/server");
 
   if (kind === "portrait") {
-    // id could be e.g. "agda-julknas" or "ture-julfrid"
-    const safeId = id.replace(/[^a-zA-Z0-9_-]/g, "");
+    // id could be e.g. "agda-julknas", "ture-julfrid", or roleId e.g. "role-01"
+    let safeId = id.replace(/[^a-zA-Z0-9_-]/g, "");
+    if (safeId.startsWith("role-")) {
+      const cand = candidates.find((c) => c.id === safeId);
+      if (cand?.characterId) {
+        safeId = cand.characterId;
+      }
+    }
     const file = path.join(root, "catalogue/portraits", `${safeId}.webp`);
     if (fs.existsSync(file)) {
       return { filePath: file, contentType: "image/webp" };

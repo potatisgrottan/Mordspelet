@@ -10,12 +10,12 @@
     {
       "key": "actualActions",
       "heading": "VAD DU FAKTISKT GJORDE",
-      "text": "18.00–18.10\nDu ser tomten i både matsalen och salongen. Du\nkänner igen det äkta, förgrenade och skimrande\nsnöflingesigillet och förstår att tomten du hjälpt är en\nbedragare.\nOmkring 18.18\nDu fyller själv i rekvisitionen för ärende 24, Evig Julvila,\nmed symbolen för slutgiltig vila.\n18.20\nDu ger bedragaren julmagin i kopp P7 i avsikt att döda\nhonom.\n18.40–18.45\nDu återvänder, finner honom livlös vid gångvägen och\nflyttar honom med den silverdekorerade paketsläden\ntill den stora julsläden.\n18.46\nDu återvänder med den tomma paketsläden."
+      "text": "18.00–18.10\nDu ser tomten i både matsalen och salongen. Du\nkänner igen det äkta, förgrenade och skimrande\nsnöflingesigillet och förstår att tomten du hjälpt är en\nbedragare.\nOmkring 18.18\nDu fyller själv i rekvisitionen för ärende 24, Evig Julvila,\nmed symbolen för slutgiltig vila.\n18.20\nDu ger bedragaren julmagin i kopp P7, du dödar\nhonom.\n18.40–18.45\nDu återvänder, finner honom livlös vid gångvägen, med horn och en röd näsa vilket du ej placerade på honom. Du \nflyttar honom med den silverdekorerade paketsläden\ntill den stora julsläden.\n18.46\nDu återvänder med den tomma paketsläden."
     },
     {
       "key": "secrets",
       "heading": "DINA HEMLIGHETER",
-      "text": "Du är egentligen en nisse och har ovetande hjälpt den\nfalske tomten i flera år. Du försökte döda honom när\ndu upptäckte bedrägeriet. Du ville att kroppen skulle\nhittas och att bedrägeriet skulle avslöjas, utan att din\negen roll blev känd."
+      "text": "Du är egentligen en nisse och har ovetande hjälpt den\nfalske tomten i flera år. Du dödar den falska tomten när\ndu upptäckte bedrägeriet. Du vill att kroppen skulle\nhittas och att bedrägeriet skulle avslöjas, utan att din\negen roll blev känd."
     },
     {
       "key": "observations",
@@ -30,7 +30,7 @@
     {
       "key": "goal",
       "heading": "DITT MÅL",
-      "text": "Undvik att bli avslöjad. Försök styra utredningen mot\nden falske tomtens identitet. När nya bevis kommer\nfram får du dra egna slutsatser, inte utgå från att du\nvet facit."
+      "text": "Undvik att bli avslöjad. Försök styra utredningen mot\nden falske tomtens identitet. Men undvik att säga rakt ut att du vet att han är en bedragare då det kan avslöja ditt mord"
     }
   ],
   "sourcePage": 5

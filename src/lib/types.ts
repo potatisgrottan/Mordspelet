@@ -134,7 +134,14 @@ export interface GameStateDTO {
     closed: boolean;
     submitted: number;
     eligible: number;
-    counts: { candidateId: RoleId; count: number }[];
+    counts: {
+      candidateId: RoleId;
+      count: number;
+      name?: string;
+      realName?: string;
+      title?: string;
+      portrait?: string;
+    }[];
   } | null;
   finalAccusationLocked: boolean;
   finalRevealed: boolean;
